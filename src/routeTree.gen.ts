@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as UploadRouteImport } from './routes/upload'
+import { Route as AppealsIndexRouteImport } from './routes/appeals.index'
+import { Route as AppealsAppealIdRouteImport } from './routes/appeals.$appealId'
+import { Route as ReviewIndexRouteImport } from './routes/review.index'
+import { Route as ReviewAnswerIdRouteImport } from './routes/review.$answerId'
+import { Route as ExamsExamIdProgressRouteImport } from './routes/exams.$examId.progress'
+import { Route as ExamsExamIdRubricRouteImport } from './routes/exams.$examId.rubric'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UploadRoute = UploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppealsIndexRoute = AppealsIndexRouteImport.update({
+  id: '/appeals/',
+  path: '/appeals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppealsAppealIdRoute = AppealsAppealIdRouteImport.update({
+  id: '/appeals/$appealId',
+  path: '/appeals/$appealId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewIndexRoute = ReviewIndexRouteImport.update({
+  id: '/review/',
+  path: '/review/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewAnswerIdRoute = ReviewAnswerIdRouteImport.update({
+  id: '/review/$answerId',
+  path: '/review/$answerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsExamIdProgressRoute = ExamsExamIdProgressRouteImport.update({
+  id: '/exams/$examId/progress',
+  path: '/exams/$examId/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsExamIdRubricRoute = ExamsExamIdRubricRouteImport.update({
+  id: '/exams/$examId/rubric',
+  path: '/exams/$examId/rubric',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/settings': typeof SettingsRoute
+  '/upload': typeof UploadRoute
+  '/appeals/$appealId': typeof AppealsAppealIdRoute
+  '/review/$answerId': typeof ReviewAnswerIdRoute
+  '/appeals/': typeof AppealsIndexRoute
+  '/review/': typeof ReviewIndexRoute
+  '/exams/$examId/progress': typeof ExamsExamIdProgressRoute
+  '/exams/$examId/rubric': typeof ExamsExamIdRubricRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/settings': typeof SettingsRoute
+  '/upload': typeof UploadRoute
+  '/appeals/$appealId': typeof AppealsAppealIdRoute
+  '/review/$answerId': typeof ReviewAnswerIdRoute
+  '/appeals': typeof AppealsIndexRoute
+  '/review': typeof ReviewIndexRoute
+  '/exams/$examId/progress': typeof ExamsExamIdProgressRoute
+  '/exams/$examId/rubric': typeof ExamsExamIdRubricRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/settings': typeof SettingsRoute
+  '/upload': typeof UploadRoute
+  '/appeals/$appealId': typeof AppealsAppealIdRoute
+  '/review/$answerId': typeof ReviewAnswerIdRoute
+  '/appeals/': typeof AppealsIndexRoute
+  '/review/': typeof ReviewIndexRoute
+  '/exams/$examId/progress': typeof ExamsExamIdProgressRoute
+  '/exams/$examId/rubric': typeof ExamsExamIdRubricRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/analytics'
+    | '/settings'
+    | '/upload'
+    | '/appeals/$appealId'
+    | '/review/$answerId'
+    | '/appeals/'
+    | '/review/'
+    | '/exams/$examId/progress'
+    | '/exams/$examId/rubric'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/analytics'
+    | '/settings'
+    | '/upload'
+    | '/appeals/$appealId'
+    | '/review/$answerId'
+    | '/appeals'
+    | '/review'
+    | '/exams/$examId/progress'
+    | '/exams/$examId/rubric'
+  id:
+    | '__root__'
+    | '/'
+    | '/analytics'
+    | '/settings'
+    | '/upload'
+    | '/appeals/$appealId'
+    | '/review/$answerId'
+    | '/appeals/'
+    | '/review/'
+    | '/exams/$examId/progress'
+    | '/exams/$examId/rubric'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
+  SettingsRoute: typeof SettingsRoute
+  UploadRoute: typeof UploadRoute
+  AppealsAppealIdRoute: typeof AppealsAppealIdRoute
+  ReviewAnswerIdRoute: typeof ReviewAnswerIdRoute
+  AppealsIndexRoute: typeof AppealsIndexRoute
+  ReviewIndexRoute: typeof ReviewIndexRoute
+  ExamsExamIdProgressRoute: typeof ExamsExamIdProgressRoute
+  ExamsExamIdRubricRoute: typeof ExamsExamIdRubricRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upload': {
+      id: '/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof UploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appeals/': {
+      id: '/appeals/'
+      path: '/appeals'
+      fullPath: '/appeals/'
+      preLoaderRoute: typeof AppealsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appeals/$appealId': {
+      id: '/appeals/$appealId'
+      path: '/appeals/$appealId'
+      fullPath: '/appeals/$appealId'
+      preLoaderRoute: typeof AppealsAppealIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review/': {
+      id: '/review/'
+      path: '/review'
+      fullPath: '/review/'
+      preLoaderRoute: typeof ReviewIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review/$answerId': {
+      id: '/review/$answerId'
+      path: '/review/$answerId'
+      fullPath: '/review/$answerId'
+      preLoaderRoute: typeof ReviewAnswerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams/$examId/progress': {
+      id: '/exams/$examId/progress'
+      path: '/exams/$examId/progress'
+      fullPath: '/exams/$examId/progress'
+      preLoaderRoute: typeof ExamsExamIdProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams/$examId/rubric': {
+      id: '/exams/$examId/rubric'
+      path: '/exams/$examId/rubric'
+      fullPath: '/exams/$examId/rubric'
+      preLoaderRoute: typeof ExamsExamIdRubricRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
+  SettingsRoute: SettingsRoute,
+  UploadRoute: UploadRoute,
+  AppealsAppealIdRoute: AppealsAppealIdRoute,
+  ReviewAnswerIdRoute: ReviewAnswerIdRoute,
+  AppealsIndexRoute: AppealsIndexRoute,
+  ReviewIndexRoute: ReviewIndexRoute,
+  ExamsExamIdProgressRoute: ExamsExamIdProgressRoute,
+  ExamsExamIdRubricRoute: ExamsExamIdRubricRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
