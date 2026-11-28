@@ -8,7 +8,7 @@ export const Route = createFileRoute("/upload")({
   component: UploadPage,
 });
 
-interface Page { id: number; name: string; url: string; warn?: string }
+interface Page { id: number; name: string; url: string; warn?: string | undefined }
 interface Sub { id: number; pages: Page[] }
 
 function UploadPage() {
