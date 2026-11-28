@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, CheckCircle2, AlertTriangle, Scale, ChevronRight } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/api";
 import { PageHeader, Panel, StatusBadge, ListSkeleton, EmptyState, ErrorState, btn } from "@/components/app/ui";
 
 export const Route = createFileRoute("/")({

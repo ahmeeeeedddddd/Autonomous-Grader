@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/api";
 import { useApp } from "@/components/app/app-context";
 import { PageHeader, Panel, StatusBadge, Skeleton } from "@/components/app/ui";
 

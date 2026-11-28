@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
+import { api } from "@/api";
 import { useApp } from "@/components/app/app-context";
 import { PageHeader, Panel, StatusBadge, ListSkeleton, btn } from "@/components/app/ui";
 

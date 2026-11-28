@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { RefreshCw } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/api";
 import { PageHeader, Panel, StatusBadge, Skeleton, EmptyState, btn } from "@/components/app/ui";
 
 export const Route = createFileRoute("/appeals/$appealId")({

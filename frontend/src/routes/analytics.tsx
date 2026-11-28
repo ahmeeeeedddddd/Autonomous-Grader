@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
-import { api } from "@/lib/api";
+import { api } from "@/api";
 import { PageHeader, Panel, Skeleton, btn } from "@/components/app/ui";
 
 export const Route = createFileRoute("/analytics")({
