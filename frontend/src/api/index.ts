@@ -25,7 +25,7 @@ export * from "./client";
 export { mockAnswers as answers } from "./mock/data";
 
 // In-memory working state for mock mode mutations
-let activeAppeals = [...mockAppeals];
+const activeAppeals = [...mockAppeals];
 let activeAnswers = [...mockAnswers];
 
 // ============================================================================
@@ -117,7 +117,7 @@ export async function getAnswerDetail(answerId: string): Promise<AnswerDetail | 
  * Submit professor's accepted or overridden criteria scores for an answer.
  */
 export async function updateAnswerGrade(
-  payload: UpdateAnswerGradePayload
+  payload: UpdateAnswerGradePayload,
 ): Promise<{ success: boolean }> {
   if (isLiveMode()) {
     return fetchApi<{ success: boolean }>(`/api/v1/review/answers/${payload.answerId}/grade`, {
@@ -182,7 +182,7 @@ export async function reevaluateAppeal(appealId: string): Promise<ReevaluateAppe
       status: "stable",
       justification: "Same criteria met. Turgor pressure noted but not required.",
     },
-    1000
+    1000,
   );
 }
 
@@ -214,7 +214,7 @@ export async function getAvailableModels(): Promise<string[]> {
  * Upload scanned exam images.
  */
 export async function uploadExamSubmissions(
-  payload: UploadExamPayload
+  payload: UploadExamPayload,
 ): Promise<UploadExamResponse> {
   if (isLiveMode()) {
     return fetchApi<UploadExamResponse>("/api/v1/exams/upload", {
