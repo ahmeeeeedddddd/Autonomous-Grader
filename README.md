@@ -1,26 +1,114 @@
-# Click And Go Interface
+# GradeAssist
 
-dont do anything other than the interface and have the routing of the buttons working like cicking takes me to that certain page dont do anything backend and all that just ui
+GradeAssist is an AI-powered grading assistant for professors that assists with grading handwritten exams and multiple-choice questions. It includes confidence-weighted grading, OCR transcript inspection, rubric configuration, an interactive review queue, appeal handling, and class analytics.
 
-This project was built with [Lovable](https://lovable.dev).
+The repository is structured as a monorepo containing the React frontend and a FastAPI backend service.
 
-**Live app**: https://click-and-go-interface.lovable.app
+---
 
-## Build with Lovable
+## Architecture Overview
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c41db263-a856-4aa0-8dc2-d0cb32e2e27d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
 ```
+GradeAssist/
+├── frontend/             # React + TypeScript + Vite + Tailwind CSS frontend
+├── backend/              # Python + FastAPI backend service (skeleton)
+├── docs/                 # Documentation & API Contract
+│   └── API_CONTRACT.md   # Complete REST API specification
+└── README.md             # This file
+```
+
+- **Frontend**: Clean presentation and workflow UI. Does **not** contain any AI, OCR, or image processing logic. Communicates with the backend exclusively through a typed API abstraction layer.
+- **Backend**: Built with Python and FastAPI. In production, it handles OCR, OpenCV image processing, and local LLM execution via Ollama.
+- **API Layer**: The frontend supports two modes toggled by `VITE_API_MODE`:
+  - `mock` (default): Runs offline against a mock dataset with zero external dependencies.
+  - `live`: Sends HTTP requests to the backend REST API specified by `VITE_API_BASE_URL`.
+
+---
+
+## Frontend Setup
+
+### Prerequisites
+- Node.js (v18+ or v22+)
+- npm (v9+)
+
+### Installation & Running
+
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Environment Configuration (Optional):
+   Copy `.env.example` to `.env` if you wish to change defaults:
+   ```bash
+   cp .env.example .env
+   ```
+   Variables:
+   - `VITE_API_MODE`: `"mock"` (default) or `"live"`
+   - `VITE_API_BASE_URL`: `"http://localhost:8000"` (default)
+
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Run test suite:
+   ```bash
+   npm test
+   ```
+
+6. Production Build:
+   ```bash
+   npm run build
+   ```
+
+---
+
+## Backend Setup (Skeleton)
+
+### Prerequisites
+- Python 3.10+
+- pip
+
+### Running the Backend
+
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+
+2. Create and activate a virtual environment:
+   ```bash
+   # On macOS/Linux:
+   python3 -m venv venv
+   source venv/bin/activate
+
+   # On Windows (PowerShell):
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+
+3. Install requirements:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Start the FastAPI server:
+   ```bash
+   uvicorn app.main:app --reload --port 8000
+   ```
+
+5. Verify:
+   - Health check: [http://localhost:8000/health](http://localhost:8000/health)
+   - Interactive Swagger API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+## API Contract
+
+Refer to [docs/API_CONTRACT.md](docs/API_CONTRACT.md) for the complete list of endpoints, request bodies, query parameters, and response schemas.
