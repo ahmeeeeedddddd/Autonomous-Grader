@@ -1,0 +1,34 @@
+{
+  "properties": {
+    "criterion_id": {
+      "title": "Criterion Id",
+      "type": "string"
+    },
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "points": {
+      "exclusiveMinimum": 0,
+      "title": "Points",
+      "type": "number"
+    },
+    "topic": {
+      "title": "Topic",
+      "type": "string"
+    }
+  },
+  "required": [
+    "criterion_id",
+    "question_id",
+    "label",
+    "points",
+    "topic"
+  ],
+  "title": "Criterion",
+  "type": "object"
+}

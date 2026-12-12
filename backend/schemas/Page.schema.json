@@ -1,0 +1,52 @@
+{
+  "properties": {
+    "page_id": {
+      "title": "Page Id",
+      "type": "string"
+    },
+    "exam_id": {
+      "title": "Exam Id",
+      "type": "string"
+    },
+    "student_ref": {
+      "title": "Student Ref",
+      "type": "string"
+    },
+    "image_path": {
+      "title": "Image Path",
+      "type": "string"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "quality_ok": {
+      "default": true,
+      "title": "Quality Ok",
+      "type": "boolean"
+    },
+    "quality_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "page_id",
+    "exam_id",
+    "student_ref",
+    "image_path",
+    "width",
+    "height"
+  ],
+  "title": "Page",
+  "type": "object"
+}

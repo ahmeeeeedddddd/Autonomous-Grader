@@ -1,3 +1,22 @@
+# Core API and validation
 fastapi>=0.110.0
 uvicorn[standard]>=0.28.0
 pydantic>=2.0.0
+
+# HTTP client for Ollama shim (Task 6 & 11)
+httpx>=0.27.0
+
+# Vision and handwriting recognition (Task 3)
+numpy>=1.26.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+torch>=2.1.0
+transformers>=4.40.0
+python-doctr>=0.9.0
+
+# Fuzzy evidence matching and evaluation metrics (Task 1, 3, 8)
+rapidfuzz>=3.6.0
+jiwer>=3.0.0
+
+# Optional semantic similarity for grading (Task 6)
+sentence-transformers>=2.6.0

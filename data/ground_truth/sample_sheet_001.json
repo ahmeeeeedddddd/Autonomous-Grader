@@ -1,0 +1,42 @@
+{
+  "sheet_id": "sample_sheet_001",
+  "exam_id": "bio-101-mid",
+  "student_ref": "student_014",
+  "image_path": "data/raw/sample_sheet_001_p1.png",
+  "width": 1240,
+  "height": 1754,
+  "questions": [
+    {
+      "question_id": "Q1",
+      "kind": "mcq",
+      "region_bbox": { "x": 74, "y": 263, "w": 1091, "h": 175 },
+      "selected_option": "B",
+      "mcq_case": "ok",
+      "human_scores": { "q1_c1": 2.0 }
+    },
+    {
+      "question_id": "Q2",
+      "kind": "mcq",
+      "region_bbox": { "x": 74, "y": 465, "w": 1091, "h": 175 },
+      "selected_option": "B",
+      "mcq_case": "crossed",
+      "human_scores": { "q2_c1": 2.0 }
+    },
+    {
+      "question_id": "Q3",
+      "kind": "written",
+      "region_bbox": { "x": 74, "y": 684, "w": 1091, "h": 333 },
+      "reference_transcript": "Water moves out of the cell by osmosis because the solution outside has more solute. The cell shrinks.",
+      "reference_words": [],
+      "human_scores": { "c1": 2.0, "c2": 2.0, "c3": 1.0 }
+    },
+    {
+      "question_id": "Q4",
+      "kind": "written",
+      "region_bbox": { "x": 74, "y": 1052, "w": 1091, "h": 280 },
+      "reference_transcript": "Provides structure and protection, prevents the cell from bursting.",
+      "reference_words": [],
+      "human_scores": { "c1": 1.0, "c2": 2.0 }
+    }
+  ]
+}

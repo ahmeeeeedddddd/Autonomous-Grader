@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "CriterionComparison": {
+      "properties": {
+        "criterion_id": {
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "original_earned": {
+          "minimum": 0.0,
+          "title": "Original Earned",
+          "type": "number"
+        },
+        "reevaluated_earned": {
+          "minimum": 0.0,
+          "title": "Reevaluated Earned",
+          "type": "number"
+        },
+        "possible": {
+          "exclusiveMinimum": 0.0,
+          "title": "Possible",
+          "type": "number"
+        },
+        "delta": {
+          "title": "Delta",
+          "type": "number"
+        },
+        "original_justification": {
+          "title": "Original Justification",
+          "type": "string"
+        },
+        "reevaluated_justification": {
+          "title": "Reevaluated Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "label",
+        "original_earned",
+        "reevaluated_earned",
+        "possible",
+        "delta",
+        "original_justification",
+        "reevaluated_justification"
+      ],
+      "title": "CriterionComparison",
+      "type": "object"
+    },
+    "EvidenceBox": {
+      "properties": {
+        "box_id": {
+          "title": "Box Id",
+          "type": "string"
+        },
+        "criterion_id": {
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "earned",
+            "missed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "H",
+          "type": "number"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "box_id",
+        "criterion_id",
+        "kind",
+        "x",
+        "y",
+        "w",
+        "h",
+        "text"
+      ],
+      "title": "EvidenceBox",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "appeal_id": {
+      "title": "Appeal Id",
+      "type": "string"
+    },
+    "answer_id": {
+      "title": "Answer Id",
+      "type": "string"
+    },
+    "original": {
+      "minimum": 0.0,
+      "title": "Original",
+      "type": "number"
+    },
+    "reevaluated": {
+      "minimum": 0.0,
+      "title": "Reevaluated",
+      "type": "number"
+    },
+    "possible": {
+      "minimum": 0.0,
+      "title": "Possible",
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "changed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "justification": {
+      "title": "Justification",
+      "type": "string"
+    },
+    "evidence_boxes": {
+      "items": {
+        "$ref": "#/$defs/EvidenceBox"
+      },
+      "title": "Evidence Boxes",
+      "type": "array"
+    },
+    "comparison": {
+      "items": {
+        "$ref": "#/$defs/CriterionComparison"
+      },
+      "title": "Comparison",
+      "type": "array"
+    },
+    "requires_professor_review": {
+      "default": true,
+      "title": "Requires Professor Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "appeal_id",
+    "answer_id",
+    "original",
+    "reevaluated",
+    "possible",
+    "status",
+    "justification"
+  ],
+  "title": "AppealResult",
+  "type": "object"
+}

@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "BBox": {
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "minimum": 0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "minimum": 0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "BBox",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "region_id": {
+      "title": "Region Id",
+      "type": "string"
+    },
+    "page_id": {
+      "title": "Page Id",
+      "type": "string"
+    },
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "written",
+        "mcq",
+        "name"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "bbox": {
+      "$ref": "#/$defs/BBox"
+    }
+  },
+  "required": [
+    "region_id",
+    "page_id",
+    "question_id",
+    "kind",
+    "bbox"
+  ],
+  "title": "Region",
+  "type": "object"
+}

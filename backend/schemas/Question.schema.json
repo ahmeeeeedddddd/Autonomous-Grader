@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "Criterion": {
+      "properties": {
+        "criterion_id": {
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "points": {
+          "exclusiveMinimum": 0,
+          "title": "Points",
+          "type": "number"
+        },
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "question_id",
+        "label",
+        "points",
+        "topic"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "McqKey": {
+      "properties": {
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question_id",
+        "key"
+      ],
+      "title": "McqKey",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "written",
+        "mcq"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "topic": {
+      "title": "Topic",
+      "type": "string"
+    },
+    "criteria": {
+      "items": {
+        "$ref": "#/$defs/Criterion"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "mc_key": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/McqKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "question_id",
+    "kind",
+    "text",
+    "topic"
+  ],
+  "title": "Question",
+  "type": "object"
+}

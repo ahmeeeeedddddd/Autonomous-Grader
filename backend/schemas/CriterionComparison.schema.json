@@ -1,0 +1,51 @@
+{
+  "properties": {
+    "criterion_id": {
+      "title": "Criterion Id",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "original_earned": {
+      "minimum": 0.0,
+      "title": "Original Earned",
+      "type": "number"
+    },
+    "reevaluated_earned": {
+      "minimum": 0.0,
+      "title": "Reevaluated Earned",
+      "type": "number"
+    },
+    "possible": {
+      "exclusiveMinimum": 0.0,
+      "title": "Possible",
+      "type": "number"
+    },
+    "delta": {
+      "title": "Delta",
+      "type": "number"
+    },
+    "original_justification": {
+      "title": "Original Justification",
+      "type": "string"
+    },
+    "reevaluated_justification": {
+      "title": "Reevaluated Justification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "criterion_id",
+    "label",
+    "original_earned",
+    "reevaluated_earned",
+    "possible",
+    "delta",
+    "original_justification",
+    "reevaluated_justification"
+  ],
+  "title": "CriterionComparison",
+  "type": "object"
+}

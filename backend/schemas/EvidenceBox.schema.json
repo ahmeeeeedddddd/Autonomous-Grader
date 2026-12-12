@@ -1,0 +1,60 @@
+{
+  "properties": {
+    "box_id": {
+      "title": "Box Id",
+      "type": "string"
+    },
+    "criterion_id": {
+      "title": "Criterion Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "earned",
+        "missed"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "x": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "X",
+      "type": "number"
+    },
+    "y": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Y",
+      "type": "number"
+    },
+    "w": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "W",
+      "type": "number"
+    },
+    "h": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "H",
+      "type": "number"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "box_id",
+    "criterion_id",
+    "kind",
+    "x",
+    "y",
+    "w",
+    "h",
+    "text"
+  ],
+  "title": "EvidenceBox",
+  "type": "object"
+}

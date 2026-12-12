@@ -1,0 +1,32 @@
+{
+  "properties": {
+    "x": {
+      "minimum": 0,
+      "title": "X",
+      "type": "number"
+    },
+    "y": {
+      "minimum": 0,
+      "title": "Y",
+      "type": "number"
+    },
+    "w": {
+      "minimum": 0,
+      "title": "W",
+      "type": "number"
+    },
+    "h": {
+      "minimum": 0,
+      "title": "H",
+      "type": "number"
+    }
+  },
+  "required": [
+    "x",
+    "y",
+    "w",
+    "h"
+  ],
+  "title": "BBox",
+  "type": "object"
+}

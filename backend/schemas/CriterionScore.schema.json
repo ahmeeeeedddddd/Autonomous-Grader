@@ -1,0 +1,49 @@
+{
+  "properties": {
+    "criterion_id": {
+      "title": "Criterion Id",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "earned": {
+      "minimum": 0.0,
+      "title": "Earned",
+      "type": "number"
+    },
+    "possible": {
+      "exclusiveMinimum": 0.0,
+      "title": "Possible",
+      "type": "number"
+    },
+    "justification": {
+      "title": "Justification",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence_quotes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Quotes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "criterion_id",
+    "label",
+    "earned",
+    "possible",
+    "justification",
+    "confidence"
+  ],
+  "title": "CriterionScore",
+  "type": "object"
+}

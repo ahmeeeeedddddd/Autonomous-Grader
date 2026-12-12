@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "BBox": {
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "minimum": 0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "minimum": 0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "WordAlternative": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text",
+        "confidence"
+      ],
+      "title": "WordAlternative",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "word_id": {
+      "title": "Word Id",
+      "type": "string"
+    },
+    "region_id": {
+      "title": "Region Id",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "bbox": {
+      "$ref": "#/$defs/BBox"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "alternatives": {
+      "items": {
+        "$ref": "#/$defs/WordAlternative"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    }
+  },
+  "required": [
+    "word_id",
+    "region_id",
+    "text",
+    "bbox",
+    "confidence"
+  ],
+  "title": "Word",
+  "type": "object"
+}

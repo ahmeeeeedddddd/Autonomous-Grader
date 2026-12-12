@@ -1,0 +1,218 @@
+{
+  "$defs": {
+    "BBox": {
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "minimum": 0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "minimum": 0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "GroundTruthQuestion": {
+      "properties": {
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "written",
+            "mcq"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "region_bbox": {
+          "$ref": "#/$defs/BBox"
+        },
+        "reference_transcript": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Transcript"
+        },
+        "reference_words": {
+          "items": {
+            "$ref": "#/$defs/Word"
+          },
+          "title": "Reference Words",
+          "type": "array"
+        },
+        "selected_option": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Option"
+        },
+        "mcq_case": {
+          "default": "ok",
+          "enum": [
+            "ok",
+            "multiple",
+            "crossed",
+            "faint",
+            "blank"
+          ],
+          "title": "Mcq Case",
+          "type": "string"
+        },
+        "human_scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Human Scores",
+          "type": "object"
+        }
+      },
+      "required": [
+        "question_id",
+        "kind",
+        "region_bbox"
+      ],
+      "title": "GroundTruthQuestion",
+      "type": "object"
+    },
+    "Word": {
+      "properties": {
+        "word_id": {
+          "title": "Word Id",
+          "type": "string"
+        },
+        "region_id": {
+          "title": "Region Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/WordAlternative"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "word_id",
+        "region_id",
+        "text",
+        "bbox",
+        "confidence"
+      ],
+      "title": "Word",
+      "type": "object"
+    },
+    "WordAlternative": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text",
+        "confidence"
+      ],
+      "title": "WordAlternative",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "sheet_id": {
+      "title": "Sheet Id",
+      "type": "string"
+    },
+    "exam_id": {
+      "title": "Exam Id",
+      "type": "string"
+    },
+    "student_ref": {
+      "title": "Student Ref",
+      "type": "string"
+    },
+    "image_path": {
+      "title": "Image Path",
+      "type": "string"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/GroundTruthQuestion"
+      },
+      "title": "Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sheet_id",
+    "exam_id",
+    "student_ref",
+    "image_path",
+    "width",
+    "height"
+  ],
+  "title": "GroundTruthSheet",
+  "type": "object"
+}
