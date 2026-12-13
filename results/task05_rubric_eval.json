@@ -1,0 +1,96 @@
+{
+  "deterministic": {
+    "frontend_sample_ok": true,
+    "multiline_bio101_ok": true,
+    "upload_formats_ok": true,
+    "frontend_parsed_rows": [
+      {
+        "q": "Q3",
+        "topic": "Osmosis",
+        "items": [
+          [
+            "Naming osmosis",
+            2.0
+          ],
+          [
+            "Direction of water",
+            2.0
+          ],
+          [
+            "Consequence",
+            1.0
+          ]
+        ]
+      },
+      {
+        "q": "Q4",
+        "topic": "Cell wall",
+        "items": [
+          [
+            "Structural support",
+            1.0
+          ],
+          [
+            "Prevents bursting",
+            2.0
+          ]
+        ]
+      },
+      {
+        "q": "Q5",
+        "topic": "Protein synthesis",
+        "items": [
+          [
+            "Reads mRNA",
+            2.0
+          ],
+          [
+            "TRNA / amino acids",
+            2.0
+          ]
+        ]
+      }
+    ]
+  },
+  "live_ollama": {
+    "ran": true,
+    "model": "qwen2.5:3b",
+    "prose_rubric_points": {
+      "Q3": 5.0,
+      "Q4": 3.0
+    },
+    "prose_rubric_topics": {
+      "Q3": "Osmosis",
+      "Q4": "Cell wall"
+    },
+    "prose_rubric_ok": true,
+    "mcq_suggestions": [
+      {
+        "question_id": "Q1",
+        "suggested_key": "B",
+        "confidence": 1.0,
+        "rationale": "Mitochondria are the primary site of ATP production in cells through the process of cellular respiration.",
+        "confirmed": false
+      },
+      {
+        "question_id": "Q2",
+        "suggested_key": "B",
+        "confidence": 1.0,
+        "rationale": "The plasma membrane is the structure that regulates what enters and leaves the cell, functioning as a selectively permeable barrier.",
+        "confirmed": false
+      }
+    ],
+    "mcq_suggestions_match_key": {
+      "Q1": true,
+      "Q2": true
+    },
+    "unconfirmed_before": [
+      "Q1",
+      "Q2"
+    ],
+    "unconfirmed_after": [],
+    "safety_gate_blocked_unconfirmed": true,
+    "safety_gate_allowed_confirmed": true,
+    "attached_mc_keys_count": 2
+  }
+}
