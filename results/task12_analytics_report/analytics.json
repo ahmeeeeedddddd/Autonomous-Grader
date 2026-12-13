@@ -1,0 +1,458 @@
+{
+  "exam_id": "bio-101-mid",
+  "n_students": 40,
+  "n_answers": 200,
+  "overall_pct": 62.7,
+  "topics": [
+    {
+      "topic": "Cell membrane",
+      "score": 87.5,
+      "earned": 70.0,
+      "possible": 80.0,
+      "n_answers": 40,
+      "n_students": 40,
+      "level": "strong",
+      "question_ids": [
+        "Q2"
+      ]
+    },
+    {
+      "topic": "Osmosis",
+      "score": 68.0,
+      "earned": 136.0,
+      "possible": 200.0,
+      "n_answers": 40,
+      "n_students": 40,
+      "level": "moderate",
+      "question_ids": [
+        "Q3"
+      ]
+    },
+    {
+      "topic": "Cell wall",
+      "score": 67.5,
+      "earned": 81.0,
+      "possible": 120.0,
+      "n_answers": 40,
+      "n_students": 40,
+      "level": "moderate",
+      "question_ids": [
+        "Q4"
+      ]
+    },
+    {
+      "topic": "Organelles",
+      "score": 55.0,
+      "earned": 44.0,
+      "possible": 80.0,
+      "n_answers": 40,
+      "n_students": 40,
+      "level": "moderate",
+      "question_ids": [
+        "Q1"
+      ]
+    },
+    {
+      "topic": "Protein synthesis",
+      "score": 43.8,
+      "earned": 70.0,
+      "possible": 160.0,
+      "n_answers": 40,
+      "n_students": 40,
+      "level": "weak",
+      "question_ids": [
+        "Q5"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q1",
+      "kind": "mcq",
+      "topic": "Organelles",
+      "mean_pct": 55.0,
+      "n_answers": 40,
+      "n_full_marks": 22,
+      "n_zero": 18
+    },
+    {
+      "question_id": "Q2",
+      "kind": "mcq",
+      "topic": "Cell membrane",
+      "mean_pct": 87.5,
+      "n_answers": 40,
+      "n_full_marks": 35,
+      "n_zero": 5
+    },
+    {
+      "question_id": "Q3",
+      "kind": "written",
+      "topic": "Osmosis",
+      "mean_pct": 68.0,
+      "n_answers": 40,
+      "n_full_marks": 13,
+      "n_zero": 1
+    },
+    {
+      "question_id": "Q4",
+      "kind": "written",
+      "topic": "Cell wall",
+      "mean_pct": 67.5,
+      "n_answers": 40,
+      "n_full_marks": 27,
+      "n_zero": 13
+    },
+    {
+      "question_id": "Q5",
+      "kind": "written",
+      "topic": "Protein synthesis",
+      "mean_pct": 43.8,
+      "n_answers": 40,
+      "n_full_marks": 11,
+      "n_zero": 16
+    }
+  ],
+  "misconceptions": [
+    {
+      "misconception_id": "Q3_m1",
+      "question_id": "Q3",
+      "topic": "Osmosis",
+      "text": "missed 'names the correct process (osmosis)', often writing 'diffusion', 'out'",
+      "pct": 47.5,
+      "count": 19,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Names the correct process (osmosis)"
+      ],
+      "key_terms": [
+        "diffusion",
+        "out"
+      ],
+      "answer_ids": [
+        "student_001_Q3",
+        "student_002_Q3",
+        "student_005_Q3",
+        "student_007_Q3",
+        "student_008_Q3",
+        "student_009_Q3",
+        "student_010_Q3",
+        "student_011_Q3",
+        "student_014_Q3",
+        "student_019_Q3",
+        "student_020_Q3",
+        "student_022_Q3",
+        "student_023_Q3",
+        "student_025_Q3",
+        "student_026_Q3",
+        "student_032_Q3",
+        "student_033_Q3",
+        "student_034_Q3",
+        "student_040_Q3"
+      ],
+      "examples": [
+        "Diffusion of water out of the cell makes the cell shrink.",
+        "Water moves out of the cell by diffusion and the cell shrinks.",
+        "Water leaves the cell through diffusion, the cell gets smaller."
+      ],
+      "label_source": "keywords"
+    },
+    {
+      "misconception_id": "Q5_m1",
+      "question_id": "Q5",
+      "topic": "Protein synthesis",
+      "text": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'atp', 'cell', 'energy'",
+      "pct": 35.0,
+      "count": 14,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Reads / translates mRNA",
+        "Links amino acids via tRNA"
+      ],
+      "key_terms": [
+        "atp",
+        "cell",
+        "energy"
+      ],
+      "answer_ids": [
+        "student_002_Q5",
+        "student_003_Q5",
+        "student_005_Q5",
+        "student_007_Q5",
+        "student_013_Q5",
+        "student_015_Q5",
+        "student_017_Q5",
+        "student_019_Q5",
+        "student_021_Q5",
+        "student_024_Q5",
+        "student_028_Q5",
+        "student_029_Q5",
+        "student_038_Q5",
+        "student_040_Q5"
+      ],
+      "examples": [
+        "They divide the cell.",
+        "They produce ATP that powers the cell.",
+        "They produce ATP that powers the cell."
+      ],
+      "label_source": "keywords"
+    },
+    {
+      "misconception_id": "Q5_m2",
+      "question_id": "Q5",
+      "topic": "Protein synthesis",
+      "text": "missed 'links amino acids via tRNA', often writing 'proteins'",
+      "pct": 32.5,
+      "count": 13,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Links amino acids via tRNA"
+      ],
+      "key_terms": [
+        "proteins"
+      ],
+      "answer_ids": [
+        "student_001_Q5",
+        "student_004_Q5",
+        "student_012_Q5",
+        "student_016_Q5",
+        "student_023_Q5",
+        "student_031_Q5",
+        "student_035_Q5",
+        "student_037_Q5",
+        "student_006_Q5",
+        "student_018_Q5",
+        "student_020_Q5",
+        "student_032_Q5",
+        "student_034_Q5"
+      ],
+      "examples": [
+        "Ribosomes translate the mRNA message into proteins.",
+        "Ribosomes read the mRNA to make proteins.",
+        "Ribosomes translate the mRNA message into proteins."
+      ],
+      "label_source": "keywords"
+    },
+    {
+      "misconception_id": "Q4_m1",
+      "question_id": "Q4",
+      "topic": "Cell wall",
+      "text": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'controls', 'leaves'",
+      "pct": 22.5,
+      "count": 9,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Structural support / rigidity",
+        "Prevents bursting (lysis)"
+      ],
+      "key_terms": [
+        "controls",
+        "leaves"
+      ],
+      "answer_ids": [
+        "student_002_Q4",
+        "student_004_Q4",
+        "student_010_Q4",
+        "student_016_Q4",
+        "student_018_Q4",
+        "student_020_Q4",
+        "student_022_Q4",
+        "student_027_Q4",
+        "student_037_Q4"
+      ],
+      "examples": [
+        "The cell wall controls what enters and leaves the cell.",
+        "The cell wall decides what molecules can enter and leave.",
+        "The cell wall controls what enters and leaves the cell."
+      ],
+      "label_source": "keywords"
+    },
+    {
+      "misconception_id": "Q3_m2",
+      "question_id": "Q3",
+      "topic": "Osmosis",
+      "text": "missed 'direction of water movement (out of the cell)' and 'consequence for the cell (shrinks)', often writing 'bursts', 'flows', 'until'",
+      "pct": 17.5,
+      "count": 7,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Direction of water movement (out of the cell)",
+        "Consequence for the cell (shrinks)"
+      ],
+      "key_terms": [
+        "bursts",
+        "flows",
+        "until"
+      ],
+      "answer_ids": [
+        "student_012_Q3",
+        "student_013_Q3",
+        "student_015_Q3",
+        "student_031_Q3",
+        "student_035_Q3",
+        "student_036_Q3",
+        "student_037_Q3"
+      ],
+      "examples": [
+        "Water moves into the cell by osmosis and the cell swells and bursts.",
+        "Water flows into the cell by osmosis until the cell bursts.",
+        "By osmosis water enters the cell, so the cell swells up."
+      ],
+      "label_source": "keywords"
+    },
+    {
+      "misconception_id": "Q4_m2",
+      "question_id": "Q4",
+      "topic": "Cell wall",
+      "text": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'food', 'makes', 'photosynthesis'",
+      "pct": 7.5,
+      "count": 3,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Structural support / rigidity",
+        "Prevents bursting (lysis)"
+      ],
+      "key_terms": [
+        "food",
+        "makes",
+        "photosynthesis"
+      ],
+      "answer_ids": [
+        "student_012_Q4",
+        "student_021_Q4",
+        "student_038_Q4"
+      ],
+      "examples": [
+        "Makes food by photosynthesis.",
+        "Makes food by photosynthesis.",
+        "Makes food by photosynthesis."
+      ],
+      "label_source": "keywords"
+    },
+    {
+      "misconception_id": "Q5_m3",
+      "question_id": "Q5",
+      "topic": "Protein synthesis",
+      "text": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'store', 'water'",
+      "pct": 5.0,
+      "count": 2,
+      "n_answers": 40,
+      "missed_criteria": [
+        "Reads / translates mRNA",
+        "Links amino acids via tRNA"
+      ],
+      "key_terms": [
+        "store",
+        "water"
+      ],
+      "answer_ids": [
+        "student_014_Q5",
+        "student_036_Q5"
+      ],
+      "examples": [
+        "Ribosomes store water.",
+        "Ribosomes store water."
+      ],
+      "label_source": "keywords"
+    }
+  ],
+  "mcq_options": [
+    {
+      "question_id": "Q1",
+      "option": "A",
+      "label": "Golgi",
+      "count": 4,
+      "pct": 10.0,
+      "is_key": false
+    },
+    {
+      "question_id": "Q1",
+      "option": "B",
+      "label": "Mitochondria",
+      "count": 22,
+      "pct": 55.0,
+      "is_key": true
+    },
+    {
+      "question_id": "Q1",
+      "option": "C",
+      "label": "Lysosome",
+      "count": 13,
+      "pct": 32.5,
+      "is_key": false
+    },
+    {
+      "question_id": "Q1",
+      "option": "D",
+      "label": "Nucleus",
+      "count": 0,
+      "pct": 0.0,
+      "is_key": false
+    },
+    {
+      "question_id": "Q1",
+      "option": "blank",
+      "label": "",
+      "count": 1,
+      "pct": 2.5,
+      "is_key": false
+    },
+    {
+      "question_id": "Q2",
+      "option": "A",
+      "label": "Cytoplasm",
+      "count": 4,
+      "pct": 10.0,
+      "is_key": false
+    },
+    {
+      "question_id": "Q2",
+      "option": "B",
+      "label": "Plasma membrane",
+      "count": 35,
+      "pct": 87.5,
+      "is_key": true
+    },
+    {
+      "question_id": "Q2",
+      "option": "C",
+      "label": "Ribosome",
+      "count": 1,
+      "pct": 2.5,
+      "is_key": false
+    },
+    {
+      "question_id": "Q2",
+      "option": "D",
+      "label": "Vacuole",
+      "count": 0,
+      "pct": 0.0,
+      "is_key": false
+    }
+  ],
+  "mc_wrong": [
+    {
+      "question_id": "Q1",
+      "option": "C",
+      "label": "Lysosome",
+      "count": 13,
+      "pct": 32.5,
+      "is_key": false
+    },
+    {
+      "question_id": "Q2",
+      "option": "A",
+      "label": "Cytoplasm",
+      "count": 4,
+      "pct": 10.0,
+      "is_key": false
+    }
+  ],
+  "strengths": [
+    "Cell membrane"
+  ],
+  "weaknesses": [
+    "Protein synthesis"
+  ],
+  "summary": "Across 40 students the class averaged 63%. Strongest: Cell membrane (88%). Weakest: Protein synthesis (44%). Most common misconception: 48% of answers to Q3 missed 'names the correct process (osmosis)', often writing 'diffusion', 'out'. On Q1, 32% chose the distractor C (Lysosome). Consider revisiting Protein synthesis with a worked example.",
+  "summary_source": "template"
+}

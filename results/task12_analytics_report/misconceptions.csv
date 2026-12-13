@@ -1,0 +1,8 @@
+question_id,topic,pct,count,n_answers,misconception,missed_criteria,key_terms,label_source
+Q3,Osmosis,47.5,19,40,"missed 'names the correct process (osmosis)', often writing 'diffusion', 'out'",Names the correct process (osmosis),diffusion out,keywords
+Q5,Protein synthesis,35.0,14,40,"missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'atp', 'cell', 'energy'",Reads / translates mRNA; Links amino acids via tRNA,atp cell energy,keywords
+Q5,Protein synthesis,32.5,13,40,"missed 'links amino acids via tRNA', often writing 'proteins'",Links amino acids via tRNA,proteins,keywords
+Q4,Cell wall,22.5,9,40,"missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'controls', 'leaves'",Structural support / rigidity; Prevents bursting (lysis),controls leaves,keywords
+Q3,Osmosis,17.5,7,40,"missed 'direction of water movement (out of the cell)' and 'consequence for the cell (shrinks)', often writing 'bursts', 'flows', 'until'",Direction of water movement (out of the cell); Consequence for the cell (shrinks),bursts flows until,keywords
+Q4,Cell wall,7.5,3,40,"missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'food', 'makes', 'photosynthesis'",Structural support / rigidity; Prevents bursting (lysis),food makes photosynthesis,keywords
+Q5,Protein synthesis,5.0,2,40,"missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'store', 'water'",Reads / translates mRNA; Links amino acids via tRNA,store water,keywords
