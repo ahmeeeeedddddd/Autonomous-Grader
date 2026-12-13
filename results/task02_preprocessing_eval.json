@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "total_sheets": 12,
+    "fiducial_detection_rate": 1.0,
+    "mean_angle_error_deg": 0.328,
+    "blur_warning_metrics": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "skew_warning_metrics": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "mean_region_iou": 0.9542,
+    "anonymization_pass_rate": 1.0
+  },
+  "sheets": [
+    {
+      "sheet_id": "synth_001",
+      "scenario": "clean_filled",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 823.72,
+      "est_skew_deg": 0.0,
+      "applied_angle_deg": 0.0,
+      "angle_error_deg": 0.0,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_002",
+      "scenario": "clean_ticked",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 822.28,
+      "est_skew_deg": 0.0,
+      "applied_angle_deg": 0.0,
+      "angle_error_deg": 0.0,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_003",
+      "scenario": "clean_hard_mcq",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 795.94,
+      "est_skew_deg": 0.0,
+      "applied_angle_deg": 0.0,
+      "angle_error_deg": 0.0,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_004",
+      "scenario": "moderate_skew_pos",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 730.93,
+      "est_skew_deg": -5.994,
+      "applied_angle_deg": 6.0,
+      "angle_error_deg": 0.006,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_005",
+      "scenario": "moderate_skew_neg",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 716.83,
+      "est_skew_deg": 9.003,
+      "applied_angle_deg": -9.0,
+      "angle_error_deg": 0.003,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_006",
+      "scenario": "perspective_shadow_1",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 474.17,
+      "est_skew_deg": -0.244,
+      "applied_angle_deg": 2.0,
+      "angle_error_deg": 1.756,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_007",
+      "scenario": "perspective_shadow_2",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 477.77,
+      "est_skew_deg": 5.14,
+      "applied_angle_deg": -3.0,
+      "angle_error_deg": 2.14,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_008",
+      "scenario": "excessive_skew_pos",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 670.8,
+      "est_skew_deg": -21.004,
+      "applied_angle_deg": 21.0,
+      "angle_error_deg": 0.004,
+      "post_deskew_deg": 0.0,
+      "warnings": [
+        "Excessive skew detected (-21.0 deg; limit +/-15.0 deg)."
+      ],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_009",
+      "scenario": "excessive_skew_neg",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 663.51,
+      "est_skew_deg": 18.996,
+      "applied_angle_deg": -19.0,
+      "angle_error_deg": 0.004,
+      "post_deskew_deg": 0.0,
+      "warnings": [
+        "Excessive skew detected (+19.0 deg; limit +/-15.0 deg)."
+      ],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_010",
+      "scenario": "blurry_1",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 43.46,
+      "est_skew_deg": 0.0,
+      "applied_angle_deg": 0.0,
+      "angle_error_deg": 0.0,
+      "post_deskew_deg": 0.0,
+      "warnings": [
+        "Image is too blurry (sharpness=43.5 < 120.0)."
+      ],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_011",
+      "scenario": "blurry_2",
+      "used_fiducials": true,
+      "layout_method": "template",
+      "blur_score": 26.46,
+      "est_skew_deg": -1.518,
+      "applied_angle_deg": 1.5,
+      "angle_error_deg": 0.018,
+      "post_deskew_deg": 0.0,
+      "warnings": [
+        "Image is too blurry (sharpness=26.5 < 120.0)."
+      ],
+      "mean_region_iou": 0.9971,
+      "anonymization_ok": true
+    },
+    {
+      "sheet_id": "synth_012",
+      "scenario": "no_fiducials_fallback",
+      "used_fiducials": false,
+      "layout_method": "contour",
+      "blur_score": 707.85,
+      "est_skew_deg": -4.995,
+      "applied_angle_deg": 5.0,
+      "angle_error_deg": 0.005,
+      "post_deskew_deg": 0.0,
+      "warnings": [],
+      "mean_region_iou": 0.4818,
+      "anonymization_ok": true
+    }
+  ]
+}
