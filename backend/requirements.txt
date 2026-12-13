@@ -20,3 +20,6 @@ jiwer>=3.0.0
 
 # Optional semantic similarity for grading (Task 6)
 sentence-transformers>=2.6.0
+
+# Misconception clustering for class analytics (Task 12)
+scipy>=1.11.0

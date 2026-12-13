@@ -1,0 +1,224 @@
+{
+  "description": "Task 12 class analytics on a synthetic 40-student BIO-101 class with planted misconceptions (Q3 diffusion vs osmosis, Q3 water moves inward, Q4 wall vs membrane, Q5 omits tRNA, Q5 ribosomes make ATP). Keyword labels only (no LLM).",
+  "students": 40,
+  "answers": 200,
+  "runtime_seconds": 0.495,
+  "topic_score_max_abs_error": 0.05,
+  "misconception_recovery": {
+    "planted_groups": 5,
+    "recovered_f1_ge_0_8": 5,
+    "macro_f1": 0.976,
+    "groups": {
+      "Q3:diffusion": {
+        "planted_size": 19,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "cluster": "missed 'names the correct process (osmosis)', often writing 'diffusion', 'out'"
+      },
+      "Q3:inward": {
+        "planted_size": 7,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "cluster": "missed 'direction of water movement (out of the cell)' and 'consequence for the cell (shrinks)', often writing 'bursts', 'flows', 'until'"
+      },
+      "Q4:membrane": {
+        "planted_size": 9,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "cluster": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'controls', 'leaves'"
+      },
+      "Q5:atp": {
+        "planted_size": 11,
+        "f1": 0.88,
+        "precision": 0.7857,
+        "recall": 1.0,
+        "cluster": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'atp', 'cell', 'energy'"
+      },
+      "Q5:no_trna": {
+        "planted_size": 13,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "cluster": "missed 'links amino acids via tRNA', often writing 'proteins'"
+      }
+    }
+  },
+  "frontend_payload": {
+    "topics": [
+      {
+        "topic": "Cell membrane",
+        "score": 88
+      },
+      {
+        "topic": "Osmosis",
+        "score": 68
+      },
+      {
+        "topic": "Cell wall",
+        "score": 68
+      },
+      {
+        "topic": "Organelles",
+        "score": 55
+      },
+      {
+        "topic": "Protein synthesis",
+        "score": 44
+      }
+    ],
+    "misconceptions": [
+      {
+        "pct": 48,
+        "text": "missed 'names the correct process (osmosis)', often writing 'diffusion', 'out' (Q3)"
+      },
+      {
+        "pct": 35,
+        "text": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'atp', 'cell', 'energy' (Q5)"
+      },
+      {
+        "pct": 32,
+        "text": "missed 'links amino acids via tRNA', often writing 'proteins' (Q5)"
+      },
+      {
+        "pct": 22,
+        "text": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'controls', 'leaves' (Q4)"
+      },
+      {
+        "pct": 18,
+        "text": "missed 'direction of water movement (out of the cell)' and 'consequence for the cell (shrinks)', often writing 'bursts', 'flows', 'until' (Q3)"
+      },
+      {
+        "pct": 8,
+        "text": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'food', 'makes', 'photosynthesis' (Q4)"
+      },
+      {
+        "pct": 5,
+        "text": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'store', 'water' (Q5)"
+      }
+    ],
+    "mcWrong": [
+      {
+        "q": "Q1",
+        "option": "C · Lysosome",
+        "pct": 32
+      },
+      {
+        "q": "Q2",
+        "option": "A · Cytoplasm",
+        "pct": 10
+      }
+    ],
+    "summary": "Across 40 students the class averaged 63%. Strongest: Cell membrane (88%). Weakest: Protein synthesis (44%). Most common misconception: 48% of answers to Q3 missed 'names the correct process (osmosis)', often writing 'diffusion', 'out'. On Q1, 32% chose the distractor C (Lysosome). Consider revisiting Protein synthesis with a worked example."
+  },
+  "misconceptions": [
+    {
+      "question_id": "Q3",
+      "text": "missed 'names the correct process (osmosis)', often writing 'diffusion', 'out'",
+      "pct": 47.5,
+      "count": 19,
+      "missed_criteria": [
+        "Names the correct process (osmosis)"
+      ],
+      "key_terms": [
+        "diffusion",
+        "out"
+      ]
+    },
+    {
+      "question_id": "Q5",
+      "text": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'atp', 'cell', 'energy'",
+      "pct": 35.0,
+      "count": 14,
+      "missed_criteria": [
+        "Reads / translates mRNA",
+        "Links amino acids via tRNA"
+      ],
+      "key_terms": [
+        "atp",
+        "cell",
+        "energy"
+      ]
+    },
+    {
+      "question_id": "Q5",
+      "text": "missed 'links amino acids via tRNA', often writing 'proteins'",
+      "pct": 32.5,
+      "count": 13,
+      "missed_criteria": [
+        "Links amino acids via tRNA"
+      ],
+      "key_terms": [
+        "proteins"
+      ]
+    },
+    {
+      "question_id": "Q4",
+      "text": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'controls', 'leaves'",
+      "pct": 22.5,
+      "count": 9,
+      "missed_criteria": [
+        "Structural support / rigidity",
+        "Prevents bursting (lysis)"
+      ],
+      "key_terms": [
+        "controls",
+        "leaves"
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "text": "missed 'direction of water movement (out of the cell)' and 'consequence for the cell (shrinks)', often writing 'bursts', 'flows', 'until'",
+      "pct": 17.5,
+      "count": 7,
+      "missed_criteria": [
+        "Direction of water movement (out of the cell)",
+        "Consequence for the cell (shrinks)"
+      ],
+      "key_terms": [
+        "bursts",
+        "flows",
+        "until"
+      ]
+    },
+    {
+      "question_id": "Q4",
+      "text": "missed 'structural support / rigidity' and 'prevents bursting (lysis)', often writing 'food', 'makes', 'photosynthesis'",
+      "pct": 7.5,
+      "count": 3,
+      "missed_criteria": [
+        "Structural support / rigidity",
+        "Prevents bursting (lysis)"
+      ],
+      "key_terms": [
+        "food",
+        "makes",
+        "photosynthesis"
+      ]
+    },
+    {
+      "question_id": "Q5",
+      "text": "missed 'reads / translates mRNA' and 'links amino acids via tRNA', often writing 'store', 'water'",
+      "pct": 5.0,
+      "count": 2,
+      "missed_criteria": [
+        "Reads / translates mRNA",
+        "Links amino acids via tRNA"
+      ],
+      "key_terms": [
+        "store",
+        "water"
+      ]
+    }
+  ],
+  "exported_files": [
+    "C:/Users/mhesh/Desktop/fnlp/Autonomous-Grader/results/task12_analytics_report/analytics.json",
+    "C:/Users/mhesh/Desktop/fnlp/Autonomous-Grader/results/task12_analytics_report/topics.csv",
+    "C:/Users/mhesh/Desktop/fnlp/Autonomous-Grader/results/task12_analytics_report/questions.csv",
+    "C:/Users/mhesh/Desktop/fnlp/Autonomous-Grader/results/task12_analytics_report/misconceptions.csv",
+    "C:/Users/mhesh/Desktop/fnlp/Autonomous-Grader/results/task12_analytics_report/mcq_options.csv",
+    "C:/Users/mhesh/Desktop/fnlp/Autonomous-Grader/results/task12_analytics_report/analytics_report.html"
+  ]
+}

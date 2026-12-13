@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class analytics — bio-101-mid</title><style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--surface-2:#f6f6f6;--grid:#e4e4e4;--text-primary:#191919;
+--text-secondary:#666666;--series-1:#257de0;--series-2:#f47230;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+background:var(--surface-1);color:var(--text-primary);margin:0;min-height:100vh}
+main{max-width:960px;margin:0 auto;padding:24px}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;
+--surface-2:#222222;--grid:#383838;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--series-2:#e76624}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#191919;--surface-2:#222222;--grid:#383838;
+--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--series-2:#e76624}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 8px}h3{font-size:14px;margin:16px 0 6px}
+.muted{color:var(--text-secondary)}.summary{background:var(--surface-2);border-radius:8px;padding:12px 16px;margin:16px 0}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.tile{background:var(--surface-2);border-radius:8px;padding:10px 14px;min-width:120px}
+.tile .label{color:var(--text-secondary);font-size:12px}.tile .value{font-size:22px;font-weight:600}
+.chart{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:6px 12px;align-items:center}
+.row-label{text-align:right;color:var(--text-primary);overflow-wrap:anywhere}
+.row-label small{display:block;color:var(--text-secondary)}
+.track{position:relative;height:24px;background:linear-gradient(to right,var(--grid) 1px,transparent 1px) 0 0/25% 100%;
+border-right:1px solid var(--grid)}
+.bar{position:absolute;left:0;top:4px;height:16px;border-radius:0 4px 4px 0;background:var(--series-1);min-width:2px}
+.bar.wrong{background:var(--series-2)}
+.val{position:absolute;top:2px;font-variant-numeric:tabular-nums;color:var(--text-primary);padding-left:6px;white-space:nowrap}
+.bar:hover,.bar:focus{outline:2px solid var(--text-primary);outline-offset:1px}
+.axis{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:12px;color:var(--text-secondary);font-size:12px}
+.axis div:last-child{display:flex;justify-content:space-between}
+.legend{display:flex;gap:16px;color:var(--text-secondary);font-size:12px;margin:4px 0 8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}
+th,td{border-bottom:1px solid var(--grid);padding:5px 8px;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:8px}summary{cursor:pointer;color:var(--text-secondary)}
+blockquote{margin:4px 0;padding-left:10px;border-left:2px solid var(--grid);color:var(--text-secondary)}
+</style></head><body class="viz-root"><main>
+<h1>Class analytics — bio-101-mid</h1>
+<div class="tiles">
+<div class="tile"><div class="label">Students</div><div class="value">40</div></div>
+<div class="tile"><div class="label">Graded answers</div><div class="value">200</div></div>
+<div class="tile"><div class="label">Class average</div><div class="value">63%</div></div>
+</div>
+<div class="summary">Across 40 students the class averaged 63%. Strongest: Cell membrane (88%). Weakest: Protein synthesis (44%). Most common misconception: 48% of answers to Q3 missed &#x27;names the correct process (osmosis)&#x27;, often writing &#x27;diffusion&#x27;, &#x27;out&#x27;. On Q1, 32% chose the distractor C (Lysosome). Consider revisiting Protein synthesis with a worked example.</div>
+<h2>Topic mastery</h2>
+<p class="muted">Share of available points earned per topic. Strong &ge; 75%, weak &lt; 50%.</p>
+<div class="chart">
+<div class="row-label">Cell membrane<small>strong</small></div><div class="track"><div class="bar" style="width:87.5%" tabindex="0" title="Cell membrane: 87.5% (70/80 pts, 40 students)" aria-label="Cell membrane: 87.5% (70/80 pts, 40 students)"></div><span class="val" style="left:87.5%">88%</span></div>
+<div class="row-label">Osmosis<small>moderate</small></div><div class="track"><div class="bar" style="width:68.0%" tabindex="0" title="Osmosis: 68.0% (136/200 pts, 40 students)" aria-label="Osmosis: 68.0% (136/200 pts, 40 students)"></div><span class="val" style="left:68.0%">68%</span></div>
+<div class="row-label">Cell wall<small>moderate</small></div><div class="track"><div class="bar" style="width:67.5%" tabindex="0" title="Cell wall: 67.5% (81/120 pts, 40 students)" aria-label="Cell wall: 67.5% (81/120 pts, 40 students)"></div><span class="val" style="left:67.5%">68%</span></div>
+<div class="row-label">Organelles<small>moderate</small></div><div class="track"><div class="bar" style="width:55.0%" tabindex="0" title="Organelles: 55.0% (44/80 pts, 40 students)" aria-label="Organelles: 55.0% (44/80 pts, 40 students)"></div><span class="val" style="left:55.0%">55%</span></div>
+<div class="row-label">Protein synthesis<small>weak</small></div><div class="track"><div class="bar" style="width:43.8%" tabindex="0" title="Protein synthesis: 43.8% (70/160 pts, 40 students)" aria-label="Protein synthesis: 43.8% (70/160 pts, 40 students)"></div><span class="val" style="left:43.8%">44%</span></div>
+</div><div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+<details><summary>Table view</summary><table><tr><th>Topic</th><th>Level</th><th class=num>Score</th><th class=num>Points</th><th class=num>Students</th><th>Questions</th></tr>
+<tr><td>Cell membrane</td><td>strong</td><td class=num>87.5%</td><td class=num>70/80</td><td class=num>40</td><td>Q2</td></tr>
+<tr><td>Osmosis</td><td>moderate</td><td class=num>68.0%</td><td class=num>136/200</td><td class=num>40</td><td>Q3</td></tr>
+<tr><td>Cell wall</td><td>moderate</td><td class=num>67.5%</td><td class=num>81/120</td><td class=num>40</td><td>Q4</td></tr>
+<tr><td>Organelles</td><td>moderate</td><td class=num>55.0%</td><td class=num>44/80</td><td class=num>40</td><td>Q1</td></tr>
+<tr><td>Protein synthesis</td><td>weak</td><td class=num>43.8%</td><td class=num>70/160</td><td class=num>40</td><td>Q5</td></tr>
+</table></details>
+<h2>Common misconceptions</h2>
+<p class="muted">Clusters of similar wrong written answers, as a share of answers to that question.</p>
+<div class="chart">
+<div class="row-label">missed &#x27;names the correct process (osmosis)&#x27;, often writing &#x27;diffusion&#x27;, &#x27;out&#x27;<small>Q3 · Osmosis</small></div><div class="track"><div class="bar" style="width:47.5%" tabindex="0" title="Q3: 19 of 40 answers (47.5%) — missed &#x27;names the correct process (osmosis)&#x27;, often writing &#x27;diffusion&#x27;, &#x27;out&#x27;" aria-label="Q3: 19 of 40 answers (47.5%) — missed &#x27;names the correct process (osmosis)&#x27;, often writing &#x27;diffusion&#x27;, &#x27;out&#x27;"></div><span class="val" style="left:47.5%">48%</span></div>
+<div class="row-label">missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;atp&#x27;, &#x27;cell&#x27;, &#x27;energy&#x27;<small>Q5 · Protein synthesis</small></div><div class="track"><div class="bar" style="width:35.0%" tabindex="0" title="Q5: 14 of 40 answers (35.0%) — missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;atp&#x27;, &#x27;cell&#x27;, &#x27;energy&#x27;" aria-label="Q5: 14 of 40 answers (35.0%) — missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;atp&#x27;, &#x27;cell&#x27;, &#x27;energy&#x27;"></div><span class="val" style="left:35.0%">35%</span></div>
+<div class="row-label">missed &#x27;links amino acids via tRNA&#x27;, often writing &#x27;proteins&#x27;<small>Q5 · Protein synthesis</small></div><div class="track"><div class="bar" style="width:32.5%" tabindex="0" title="Q5: 13 of 40 answers (32.5%) — missed &#x27;links amino acids via tRNA&#x27;, often writing &#x27;proteins&#x27;" aria-label="Q5: 13 of 40 answers (32.5%) — missed &#x27;links amino acids via tRNA&#x27;, often writing &#x27;proteins&#x27;"></div><span class="val" style="left:32.5%">32%</span></div>
+<div class="row-label">missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;controls&#x27;, &#x27;leaves&#x27;<small>Q4 · Cell wall</small></div><div class="track"><div class="bar" style="width:22.5%" tabindex="0" title="Q4: 9 of 40 answers (22.5%) — missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;controls&#x27;, &#x27;leaves&#x27;" aria-label="Q4: 9 of 40 answers (22.5%) — missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;controls&#x27;, &#x27;leaves&#x27;"></div><span class="val" style="left:22.5%">22%</span></div>
+<div class="row-label">missed &#x27;direction of water movement (out of the cell)&#x27; and &#x27;consequence for the cell (shrinks)&#x27;, often writing &#x27;bursts&#x27;, &#x27;flows&#x27;, &#x27;until&#x27;<small>Q3 · Osmosis</small></div><div class="track"><div class="bar" style="width:17.5%" tabindex="0" title="Q3: 7 of 40 answers (17.5%) — missed &#x27;direction of water movement (out of the cell)&#x27; and &#x27;consequence for the cell (shrinks)&#x27;, often writing &#x27;bursts&#x27;, &#x27;flows&#x27;, &#x27;until&#x27;" aria-label="Q3: 7 of 40 answers (17.5%) — missed &#x27;direction of water movement (out of the cell)&#x27; and &#x27;consequence for the cell (shrinks)&#x27;, often writing &#x27;bursts&#x27;, &#x27;flows&#x27;, &#x27;until&#x27;"></div><span class="val" style="left:17.5%">18%</span></div>
+<div class="row-label">missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;food&#x27;, &#x27;makes&#x27;, &#x27;photosynthesis&#x27;<small>Q4 · Cell wall</small></div><div class="track"><div class="bar" style="width:7.5%" tabindex="0" title="Q4: 3 of 40 answers (7.5%) — missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;food&#x27;, &#x27;makes&#x27;, &#x27;photosynthesis&#x27;" aria-label="Q4: 3 of 40 answers (7.5%) — missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;food&#x27;, &#x27;makes&#x27;, &#x27;photosynthesis&#x27;"></div><span class="val" style="left:7.5%">8%</span></div>
+<div class="row-label">missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;store&#x27;, &#x27;water&#x27;<small>Q5 · Protein synthesis</small></div><div class="track"><div class="bar" style="width:5.0%" tabindex="0" title="Q5: 2 of 40 answers (5.0%) — missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;store&#x27;, &#x27;water&#x27;" aria-label="Q5: 2 of 40 answers (5.0%) — missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;store&#x27;, &#x27;water&#x27;"></div><span class="val" style="left:5.0%">5%</span></div>
+</div><div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+<details><summary>Table view and example answers</summary><table><tr><th>Question</th><th>Misconception</th><th class=num>Share</th><th>Missed criteria</th><th>Examples</th></tr>
+<tr><td>Q3</td><td>missed &#x27;names the correct process (osmosis)&#x27;, often writing &#x27;diffusion&#x27;, &#x27;out&#x27;</td><td class=num>47.5% (19/40)</td><td>Names the correct process (osmosis)</td><td><blockquote>Diffusion of water out of the cell makes the cell shrink.</blockquote><blockquote>Water moves out of the cell by diffusion and the cell shrinks.</blockquote><blockquote>Water leaves the cell through diffusion, the cell gets smaller.</blockquote></td></tr>
+<tr><td>Q5</td><td>missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;atp&#x27;, &#x27;cell&#x27;, &#x27;energy&#x27;</td><td class=num>35.0% (14/40)</td><td>Reads / translates mRNA; Links amino acids via tRNA</td><td><blockquote>They divide the cell.</blockquote><blockquote>They produce ATP that powers the cell.</blockquote><blockquote>They produce ATP that powers the cell.</blockquote></td></tr>
+<tr><td>Q5</td><td>missed &#x27;links amino acids via tRNA&#x27;, often writing &#x27;proteins&#x27;</td><td class=num>32.5% (13/40)</td><td>Links amino acids via tRNA</td><td><blockquote>Ribosomes translate the mRNA message into proteins.</blockquote><blockquote>Ribosomes read the mRNA to make proteins.</blockquote><blockquote>Ribosomes translate the mRNA message into proteins.</blockquote></td></tr>
+<tr><td>Q4</td><td>missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;controls&#x27;, &#x27;leaves&#x27;</td><td class=num>22.5% (9/40)</td><td>Structural support / rigidity; Prevents bursting (lysis)</td><td><blockquote>The cell wall controls what enters and leaves the cell.</blockquote><blockquote>The cell wall decides what molecules can enter and leave.</blockquote><blockquote>The cell wall controls what enters and leaves the cell.</blockquote></td></tr>
+<tr><td>Q3</td><td>missed &#x27;direction of water movement (out of the cell)&#x27; and &#x27;consequence for the cell (shrinks)&#x27;, often writing &#x27;bursts&#x27;, &#x27;flows&#x27;, &#x27;until&#x27;</td><td class=num>17.5% (7/40)</td><td>Direction of water movement (out of the cell); Consequence for the cell (shrinks)</td><td><blockquote>Water moves into the cell by osmosis and the cell swells and bursts.</blockquote><blockquote>Water flows into the cell by osmosis until the cell bursts.</blockquote><blockquote>By osmosis water enters the cell, so the cell swells up.</blockquote></td></tr>
+<tr><td>Q4</td><td>missed &#x27;structural support / rigidity&#x27; and &#x27;prevents bursting (lysis)&#x27;, often writing &#x27;food&#x27;, &#x27;makes&#x27;, &#x27;photosynthesis&#x27;</td><td class=num>7.5% (3/40)</td><td>Structural support / rigidity; Prevents bursting (lysis)</td><td><blockquote>Makes food by photosynthesis.</blockquote><blockquote>Makes food by photosynthesis.</blockquote><blockquote>Makes food by photosynthesis.</blockquote></td></tr>
+<tr><td>Q5</td><td>missed &#x27;reads / translates mRNA&#x27; and &#x27;links amino acids via tRNA&#x27;, often writing &#x27;store&#x27;, &#x27;water&#x27;</td><td class=num>5.0% (2/40)</td><td>Reads / translates mRNA; Links amino acids via tRNA</td><td><blockquote>Ribosomes store water.</blockquote><blockquote>Ribosomes store water.</blockquote></td></tr>
+</table></details>
+<h2>Multiple-choice answers</h2>
+<div class="legend"><span><span class="sw" style="background:var(--series-1)"></span>Correct key</span><span><span class="sw" style="background:var(--series-2)"></span>Wrong option</span></div>
+<h3>Q1</h3><div class="chart">
+<div class="row-label">A · Golgi</div><div class="track"><div class="bar wrong" style="width:10.0%" tabindex="0" title="Q1 option A · Golgi: 4 students (10.0%)" aria-label="Q1 option A · Golgi: 4 students (10.0%)"></div><span class="val" style="left:10.0%">10%</span></div>
+<div class="row-label">B · Mitochondria<small>key</small></div><div class="track"><div class="bar" style="width:55.0%" tabindex="0" title="Q1 option B · Mitochondria: 22 students (55.0%) — correct key" aria-label="Q1 option B · Mitochondria: 22 students (55.0%) — correct key"></div><span class="val" style="left:55.0%">55%</span></div>
+<div class="row-label">C · Lysosome</div><div class="track"><div class="bar wrong" style="width:32.5%" tabindex="0" title="Q1 option C · Lysosome: 13 students (32.5%)" aria-label="Q1 option C · Lysosome: 13 students (32.5%)"></div><span class="val" style="left:32.5%">32%</span></div>
+<div class="row-label">D · Nucleus</div><div class="track"><div class="bar wrong" style="width:0.0%" tabindex="0" title="Q1 option D · Nucleus: 0 students (0.0%)" aria-label="Q1 option D · Nucleus: 0 students (0.0%)"></div><span class="val" style="left:0.0%">0%</span></div>
+<div class="row-label">blank</div><div class="track"><div class="bar wrong" style="width:2.5%" tabindex="0" title="Q1 option blank: 1 students (2.5%)" aria-label="Q1 option blank: 1 students (2.5%)"></div><span class="val" style="left:2.5%">2%</span></div>
+</div><div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+<h3>Q2</h3><div class="chart">
+<div class="row-label">A · Cytoplasm</div><div class="track"><div class="bar wrong" style="width:10.0%" tabindex="0" title="Q2 option A · Cytoplasm: 4 students (10.0%)" aria-label="Q2 option A · Cytoplasm: 4 students (10.0%)"></div><span class="val" style="left:10.0%">10%</span></div>
+<div class="row-label">B · Plasma membrane<small>key</small></div><div class="track"><div class="bar" style="width:87.5%" tabindex="0" title="Q2 option B · Plasma membrane: 35 students (87.5%) — correct key" aria-label="Q2 option B · Plasma membrane: 35 students (87.5%) — correct key"></div><span class="val" style="left:87.5%">88%</span></div>
+<div class="row-label">C · Ribosome</div><div class="track"><div class="bar wrong" style="width:2.5%" tabindex="0" title="Q2 option C · Ribosome: 1 students (2.5%)" aria-label="Q2 option C · Ribosome: 1 students (2.5%)"></div><span class="val" style="left:2.5%">2%</span></div>
+<div class="row-label">D · Vacuole</div><div class="track"><div class="bar wrong" style="width:0.0%" tabindex="0" title="Q2 option D · Vacuole: 0 students (0.0%)" aria-label="Q2 option D · Vacuole: 0 students (0.0%)"></div><span class="val" style="left:0.0%">0%</span></div>
+</div><div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+<details><summary>Table view</summary><table><tr><th>Question</th><th>Option</th><th>Label</th><th class=num>Students</th><th class=num>Share</th><th>Key</th></tr>
+<tr><td>Q1</td><td>A</td><td>Golgi</td><td class=num>4</td><td class=num>10.0%</td><td></td></tr>
+<tr><td>Q1</td><td>B</td><td>Mitochondria</td><td class=num>22</td><td class=num>55.0%</td><td>yes</td></tr>
+<tr><td>Q1</td><td>C</td><td>Lysosome</td><td class=num>13</td><td class=num>32.5%</td><td></td></tr>
+<tr><td>Q1</td><td>D</td><td>Nucleus</td><td class=num>0</td><td class=num>0.0%</td><td></td></tr>
+<tr><td>Q1</td><td>blank</td><td></td><td class=num>1</td><td class=num>2.5%</td><td></td></tr>
+<tr><td>Q2</td><td>A</td><td>Cytoplasm</td><td class=num>4</td><td class=num>10.0%</td><td></td></tr>
+<tr><td>Q2</td><td>B</td><td>Plasma membrane</td><td class=num>35</td><td class=num>87.5%</td><td>yes</td></tr>
+<tr><td>Q2</td><td>C</td><td>Ribosome</td><td class=num>1</td><td class=num>2.5%</td><td></td></tr>
+<tr><td>Q2</td><td>D</td><td>Vacuole</td><td class=num>0</td><td class=num>0.0%</td><td></td></tr>
+</table></details>
+<h2>Questions</h2><table><tr><th>Question</th><th>Type</th><th>Topic</th><th class=num>Mean</th><th class=num>Answers</th><th class=num>Full marks</th><th class=num>Zero</th></tr>
+<tr><td>Q1</td><td>mcq</td><td>Organelles</td><td class=num>55.0%</td><td class=num>40</td><td class=num>22</td><td class=num>18</td></tr>
+<tr><td>Q2</td><td>mcq</td><td>Cell membrane</td><td class=num>87.5%</td><td class=num>40</td><td class=num>35</td><td class=num>5</td></tr>
+<tr><td>Q3</td><td>written</td><td>Osmosis</td><td class=num>68.0%</td><td class=num>40</td><td class=num>13</td><td class=num>1</td></tr>
+<tr><td>Q4</td><td>written</td><td>Cell wall</td><td class=num>67.5%</td><td class=num>40</td><td class=num>27</td><td class=num>13</td></tr>
+<tr><td>Q5</td><td>written</td><td>Protein synthesis</td><td class=num>43.8%</td><td class=num>40</td><td class=num>11</td><td class=num>16</td></tr>
+</table></main></body></html>

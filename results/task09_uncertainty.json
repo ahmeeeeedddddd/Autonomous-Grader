@@ -1,0 +1,783 @@
+{
+  "description": "Task 9 uncertainty-aware grading. 'error' = model score differs from human score by >= 0.5 pts. 'after flagging' assumes the professor corrects every flagged answer. Written answers use simulated HTR noise and a deterministic keyword grader as the regrader; MCQ uses rendered sheets through Tasks 2, 4, and 6.",
+  "written": {
+    "simulation": {
+      "answers": 300,
+      "seed": 9,
+      "word_events": {
+        "uncertain_correct": 301,
+        "uncertain_wrong": 126,
+        "confident_wrong": 17
+      }
+    },
+    "task9_sensitivity_flagging": {
+      "answers": 300,
+      "flagged": 140,
+      "flag_rate": 0.4667,
+      "error_rate_before_flagging": 0.1967,
+      "error_rate_after_flagging": 0.0167,
+      "errors_caught": 54,
+      "error_recall": 0.9153,
+      "flag_precision": 0.3857,
+      "review_time": {
+        "manual_seconds": 13500.0,
+        "assisted_seconds": 2800.0,
+        "time_saved_ratio": 0.7926
+      }
+    },
+    "baseline_flag_any_low_confidence_word": {
+      "answers": 300,
+      "flagged": 246,
+      "flag_rate": 0.82,
+      "error_rate_before_flagging": 0.1967,
+      "error_rate_after_flagging": 0.0033,
+      "errors_caught": 58,
+      "error_recall": 0.9831,
+      "flag_precision": 0.2358,
+      "review_time": {
+        "manual_seconds": 13500.0,
+        "assisted_seconds": 4920.0,
+        "time_saved_ratio": 0.6356
+      }
+    },
+    "baseline_flag_lowest_confidence_same_budget": {
+      "answers": 300,
+      "flagged": 140,
+      "flag_rate": 0.4667,
+      "error_rate_before_flagging": 0.1967,
+      "error_rate_after_flagging": 0.05,
+      "errors_caught": 44,
+      "error_recall": 0.7458,
+      "flag_precision": 0.3143,
+      "review_time": {
+        "manual_seconds": 13500.0,
+        "assisted_seconds": 2800.0,
+        "time_saved_ratio": 0.7926
+      }
+    },
+    "flag_summary": {
+      "total_answers": 300,
+      "flagged_answers": 140,
+      "flag_rate": 0.4667,
+      "by_reason": {
+        "Grade depends on unclear word": 128,
+        "Ambiguous mark": 0,
+        "Possible instruction in answer": 0,
+        "Unclear handwriting": 28
+      },
+      "regrade_calls": 806,
+      "mean_combined_confidence": 0.4652
+    }
+  },
+  "mcq": {
+    "ambiguous_marks": {
+      "answers": 28,
+      "ambiguous_marks": 21,
+      "grade_depends_on_reading": 10,
+      "flagged_by_task9": 10,
+      "ambiguous_but_grade_stable_not_flagged": 11,
+      "task9_flags_match_dependence": true
+    },
+    "task9_sensitivity_flagging": {
+      "answers": 28,
+      "flagged": 10,
+      "flag_rate": 0.3571,
+      "error_rate_before_flagging": 0.0,
+      "error_rate_after_flagging": 0.0,
+      "errors_caught": 0,
+      "error_recall": 1.0,
+      "flag_precision": null,
+      "review_time": {
+        "manual_seconds": 1260.0,
+        "assisted_seconds": 200.0,
+        "time_saved_ratio": 0.8413
+      }
+    },
+    "baseline_flag_any_non_ok_mark": {
+      "answers": 28,
+      "flagged": 21,
+      "flag_rate": 0.75,
+      "error_rate_before_flagging": 0.0,
+      "error_rate_after_flagging": 0.0,
+      "errors_caught": 0,
+      "error_recall": 1.0,
+      "flag_precision": null,
+      "review_time": {
+        "manual_seconds": 1260.0,
+        "assisted_seconds": 420.0,
+        "time_saved_ratio": 0.6667
+      }
+    },
+    "flag_summary": {
+      "total_answers": 28,
+      "flagged_answers": 10,
+      "flag_rate": 0.3571,
+      "by_reason": {
+        "Grade depends on unclear word": 0,
+        "Ambiguous mark": 10,
+        "Possible instruction in answer": 0,
+        "Unclear handwriting": 0
+      },
+      "regrade_calls": 0,
+      "mean_combined_confidence": 0.6256
+    }
+  },
+  "mcq_cases": [
+    {
+      "answer_id": "bal_01_Q1",
+      "expected": "A",
+      "expected_case": "ok",
+      "detected": "A",
+      "detected_status": "ok",
+      "mark_confidence": 0.99,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_01_Q2",
+      "expected": "D",
+      "expected_case": "ok",
+      "detected": "D",
+      "detected_status": "ok",
+      "mark_confidence": 0.9597,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_02_Q1",
+      "expected": "B",
+      "expected_case": "ok",
+      "detected": "B",
+      "detected_status": "ok",
+      "mark_confidence": 0.898,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_02_Q2",
+      "expected": "C",
+      "expected_case": "ok",
+      "detected": "C",
+      "detected_status": "ok",
+      "mark_confidence": 0.954,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_03_Q1",
+      "expected": "C",
+      "expected_case": "crossed",
+      "detected": "C",
+      "detected_status": "crossed",
+      "mark_confidence": 0.88,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "C",
+        "A"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_03_Q2",
+      "expected": "D",
+      "expected_case": "crossed",
+      "detected": "D",
+      "detected_status": "crossed",
+      "mark_confidence": 0.8617,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "D",
+        "B"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "bal_04_Q1",
+      "expected": "A",
+      "expected_case": "crossed",
+      "detected": "A",
+      "detected_status": "crossed",
+      "mark_confidence": 0.8355,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "A",
+        "D"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_04_Q2",
+      "expected": "B",
+      "expected_case": "crossed",
+      "detected": "B",
+      "detected_status": "crossed",
+      "mark_confidence": 0.88,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "C"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "bal_05_Q1",
+      "expected": null,
+      "expected_case": "multiple",
+      "detected": null,
+      "detected_status": "multiple",
+      "mark_confidence": 0.32,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "A",
+        "C"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_05_Q2",
+      "expected": null,
+      "expected_case": "multiple",
+      "detected": null,
+      "detected_status": "multiple",
+      "mark_confidence": 0.32,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "D",
+        "B"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "bal_06_Q1",
+      "expected": null,
+      "expected_case": "multiple",
+      "detected": null,
+      "detected_status": "multiple",
+      "mark_confidence": 0.32,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "D",
+        "C"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_06_Q2",
+      "expected": "A",
+      "expected_case": "faint",
+      "detected": "A",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "A",
+        "blank"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_07_Q1",
+      "expected": "C",
+      "expected_case": "faint",
+      "detected": "C",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "C",
+        "blank"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_07_Q2",
+      "expected": "D",
+      "expected_case": "faint",
+      "detected": "D",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "D",
+        "blank"
+      ],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_08_Q1",
+      "expected": "B",
+      "expected_case": "faint",
+      "detected": "B",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "blank"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "bal_08_Q2",
+      "expected": null,
+      "expected_case": "blank",
+      "detected": null,
+      "detected_status": "blank",
+      "mark_confidence": 0.96,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_09_Q1",
+      "expected": null,
+      "expected_case": "blank",
+      "detected": null,
+      "detected_status": "blank",
+      "mark_confidence": 0.9551,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_09_Q2",
+      "expected": null,
+      "expected_case": "blank",
+      "detected": null,
+      "detected_status": "blank",
+      "mark_confidence": 0.96,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_10_Q1",
+      "expected": "D",
+      "expected_case": "ok",
+      "detected": "D",
+      "detected_status": "ok",
+      "mark_confidence": 0.99,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "bal_10_Q2",
+      "expected": "A",
+      "expected_case": "ok",
+      "detected": "A",
+      "detected_status": "ok",
+      "mark_confidence": 0.9798,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "key_01_Q1",
+      "expected": "B",
+      "expected_case": "faint",
+      "detected": "B",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "blank"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "key_01_Q2",
+      "expected": null,
+      "expected_case": "multiple",
+      "detected": null,
+      "detected_status": "multiple",
+      "mark_confidence": 0.32,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "C"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "key_02_Q1",
+      "expected": "C",
+      "expected_case": "crossed",
+      "detected": "C",
+      "detected_status": "crossed",
+      "mark_confidence": 0.88,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "C",
+        "B"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "key_02_Q2",
+      "expected": "B",
+      "expected_case": "crossed",
+      "detected": "B",
+      "detected_status": "crossed",
+      "mark_confidence": 0.88,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "A"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "key_03_Q1",
+      "expected": "B",
+      "expected_case": "ok",
+      "detected": "B",
+      "detected_status": "ok",
+      "mark_confidence": 0.9578,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": false,
+      "candidates": [],
+      "reasons": []
+    },
+    {
+      "answer_id": "key_03_Q2",
+      "expected": "B",
+      "expected_case": "faint",
+      "detected": "B",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "blank"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "key_04_Q1",
+      "expected": null,
+      "expected_case": "multiple",
+      "detected": null,
+      "detected_status": "multiple",
+      "mark_confidence": 0.32,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "B",
+        "A"
+      ],
+      "reasons": [
+        "Ambiguous mark"
+      ]
+    },
+    {
+      "answer_id": "key_04_Q2",
+      "expected": "D",
+      "expected_case": "faint",
+      "detected": "D",
+      "detected_status": "faint",
+      "mark_confidence": 0.68,
+      "human": 0.0,
+      "model": 0.0,
+      "error": false,
+      "flag_task9": false,
+      "flag_any_non_ok_status": true,
+      "candidates": [
+        "D",
+        "blank"
+      ],
+      "reasons": []
+    }
+  ],
+  "written_examples": [
+    {
+      "answer_id": "w002",
+      "true_text": "Water moves into the cell by osmosis and the cell bursts",
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.4028,
+      "max_swing": 2.0,
+      "priority_score": 0.3792,
+      "flag_lowest_confidence_same_budget": false
+    },
+    {
+      "answer_id": "w003",
+      "true_text": "The cell shrinks because water moves out by osmosis",
+      "human": 5.0,
+      "model": 3.0,
+      "error": true,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.3427,
+      "max_swing": 2.0,
+      "priority_score": 0.3972,
+      "flag_lowest_confidence_same_budget": true
+    },
+    {
+      "answer_id": "w005",
+      "true_text": "Water moves out of cell by osmosis causing plasmolysis",
+      "human": 5.0,
+      "model": 4.0,
+      "error": true,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.4157,
+      "max_swing": 1.0,
+      "priority_score": 0.2753,
+      "flag_lowest_confidence_same_budget": false
+    },
+    {
+      "answer_id": "w006",
+      "true_text": "Water moves into the cell by osmosis and the cell bursts",
+      "human": 2.0,
+      "model": 0.0,
+      "error": true,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.3598,
+      "max_swing": 2.0,
+      "priority_score": 0.3921,
+      "flag_lowest_confidence_same_budget": true
+    },
+    {
+      "answer_id": "w007",
+      "true_text": "Water moves out of the cell by osmosis and the cell shrinks",
+      "human": 5.0,
+      "model": 4.0,
+      "error": true,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.3557,
+      "max_swing": 1.0,
+      "priority_score": 0.2933,
+      "flag_lowest_confidence_same_budget": true
+    },
+    {
+      "answer_id": "w009",
+      "true_text": "The cell shrinks because water moves out by osmosis",
+      "human": 5.0,
+      "model": 5.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.3976,
+      "max_swing": 2.0,
+      "priority_score": 0.3807,
+      "flag_lowest_confidence_same_budget": true
+    },
+    {
+      "answer_id": "w014",
+      "true_text": "Osmosis makes water move out of the cell toward higher solute concentration",
+      "human": 4.0,
+      "model": 4.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Unclear handwriting"
+      ],
+      "combined_confidence": 0.4613,
+      "max_swing": 0.0,
+      "priority_score": 0.2866,
+      "flag_lowest_confidence_same_budget": false
+    },
+    {
+      "answer_id": "w016",
+      "true_text": "Osmosis makes water move out of the cell toward higher solute concentration",
+      "human": 4.0,
+      "model": 4.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.4336,
+      "max_swing": 2.0,
+      "priority_score": 0.3699,
+      "flag_lowest_confidence_same_budget": false
+    },
+    {
+      "answer_id": "w017",
+      "true_text": "Water moves out of the cell by diffusion and the cell shrinks",
+      "human": 3.0,
+      "model": 3.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Grade depends on unclear word"
+      ],
+      "combined_confidence": 0.424,
+      "max_swing": 1.0,
+      "priority_score": 0.2728,
+      "flag_lowest_confidence_same_budget": false
+    },
+    {
+      "answer_id": "w019",
+      "true_text": "Water moves into the cell by osmosis and the cell bursts",
+      "human": 2.0,
+      "model": 2.0,
+      "error": false,
+      "flag_task9": true,
+      "flag_any_low_conf_word": true,
+      "reasons": [
+        "Unclear handwriting"
+      ],
+      "combined_confidence": 0.3832,
+      "max_swing": 0.0,
+      "priority_score": 0.31,
+      "flag_lowest_confidence_same_budget": true
+    }
+  ]
+}
