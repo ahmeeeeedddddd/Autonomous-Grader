@@ -1,0 +1,201 @@
+{
+  "description": "Task 10 learning from professor corrections. ALL DATA IS SYNTHETIC AND SIMULATED: 160 generated answers to Q3 (osmosis, 5 pts), each built from one fragment per criterion with a hidden level (full/partial/zero); 80 form the review pool and 80 are a fixed held-out test set used for every N and both orders. The model is a deterministic fake grader (fake llm_fn, no Ollama) that gives partial credit 0.5/1.0/1.5 with low confidence (0.5) on partial fragments and confidence 0.9 otherwise; combined confidence is the points-weighted criterion confidence and flagged = combined < 0.6. The simulated professor agrees on full and zero answers but has a consistent, monotonic style on partial ones (strict on c1, lenient on c2 and c3), plus 10% half-point noise. N = number of answers the professor corrected (one Correction per criterion, agreements included). The fake grader ignores the few-shot examples block, so the curve measures score calibration only; the few-shot prompt is built and sent, but its effect needs a real LLM (--live).",
+  "caveats": [
+    "Model and professor disagree only on partial answers, which are also the low-confidence ones, so uncertainty sampling is favoured by construction.",
+    "flagged is derived from the same confidence, so it double-counts that signal in rank_for_review.",
+    "The plateau (~0.72 exact match on totals) is a ceiling: with professor noise set to 0 the same run plateaus at ~0.87, and the rest comes from c3 partial fragments that share one model score (0.5) but get different professor scores, which no score-only calibration can separate.",
+    "Random order is the mean of 5 seeds (std given); active learning is a single deterministic run.",
+    "A first version extrapolated calibration outside the corrected score range (global mean offset). Active learning then corrected only partial answers first and the calibrator wrongly moved confident 0 and full scores, so active was below random at N=5 and N=10. The calibrator now keeps scores outside the corrected range (monotonic bound), which fixed this.",
+    "The benchmark was then redesigned after a null result: in the first simulation each criterion had a single partial model score, and after the calibrator fix active and random were identical from N=5 (0.812 exact match on totals). The current simulation uses three partial model scores per criterion so calibration needs more corrections; only this version shows active ahead of random."
+  ],
+  "synthetic": true,
+  "config": {
+    "k_examples": 3,
+    "min_for_calibration": 5,
+    "round_to": 0.5,
+    "max_example_chars": 600,
+    "weight_uncertainty": 0.5,
+    "weight_flagged": 0.2,
+    "weight_novelty": 0.3,
+    "diversity_penalty": 0.3,
+    "low_confidence": 0.6,
+    "novel_threshold": 0.4
+  },
+  "n_steps": [
+    0,
+    5,
+    10,
+    20,
+    40
+  ],
+  "random_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pool_size": 80,
+  "test_size": 80,
+  "metric_notes": "exact_match/mae/qwk on the answer total (max 5) via metrics.grade_agreement; criterion_exact_match is the share of criterion scores equal to the professor's.",
+  "curve": {
+    "calibration_random_order_mean": [
+      {
+        "n": 0,
+        "exact_match": 0.4,
+        "exact_match_std": 0.0,
+        "mae": 0.3937,
+        "mae_std": 0.0,
+        "qwk": 0.8565,
+        "qwk_std": 0.0,
+        "criterion_exact_match": 0.6917,
+        "criterion_exact_match_std": 0.0
+      },
+      {
+        "n": 5,
+        "exact_match": 0.6275,
+        "exact_match_std": 0.0691,
+        "mae": 0.2387,
+        "mae_std": 0.0709,
+        "qwk": 0.9166,
+        "qwk_std": 0.0417,
+        "criterion_exact_match": 0.8417,
+        "criterion_exact_match_std": 0.0393
+      },
+      {
+        "n": 10,
+        "exact_match": 0.6825,
+        "exact_match_std": 0.0458,
+        "mae": 0.195,
+        "mae_std": 0.0507,
+        "qwk": 0.9362,
+        "qwk_std": 0.0315,
+        "criterion_exact_match": 0.8542,
+        "criterion_exact_match_std": 0.0166
+      },
+      {
+        "n": 20,
+        "exact_match": 0.7025,
+        "exact_match_std": 0.033,
+        "mae": 0.1562,
+        "mae_std": 0.0256,
+        "qwk": 0.9623,
+        "qwk_std": 0.0099,
+        "criterion_exact_match": 0.8875,
+        "criterion_exact_match_std": 0.0158
+      },
+      {
+        "n": 40,
+        "exact_match": 0.7225,
+        "exact_match_std": 0.005,
+        "mae": 0.14,
+        "mae_std": 0.005,
+        "qwk": 0.9685,
+        "qwk_std": 0.0021,
+        "criterion_exact_match": 0.9,
+        "criterion_exact_match_std": 0.0
+      }
+    ],
+    "calibration_active_learning_order": [
+      {
+        "n": 0,
+        "exact_match": 0.4,
+        "mae": 0.3937,
+        "qwk": 0.8565,
+        "criterion_exact_match": 0.6917
+      },
+      {
+        "n": 5,
+        "exact_match": 0.725,
+        "mae": 0.1375,
+        "qwk": 0.9695,
+        "criterion_exact_match": 0.9
+      },
+      {
+        "n": 10,
+        "exact_match": 0.7125,
+        "mae": 0.15,
+        "qwk": 0.9643,
+        "criterion_exact_match": 0.9
+      },
+      {
+        "n": 20,
+        "exact_match": 0.725,
+        "mae": 0.1375,
+        "qwk": 0.9695,
+        "criterion_exact_match": 0.9
+      },
+      {
+        "n": 40,
+        "exact_match": 0.725,
+        "mae": 0.1375,
+        "qwk": 0.9695,
+        "criterion_exact_match": 0.9
+      }
+    ]
+  },
+  "active_first_10_levels": [
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "partial"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "partial"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "partial"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "full"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "full"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "full"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "full"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "zero"
+    },
+    {
+      "c1": "partial",
+      "c2": "partial",
+      "c3": "zero"
+    },
+    {
+      "c1": "full",
+      "c2": "partial",
+      "c3": "partial"
+    }
+  ],
+  "store_stats_after_active": {
+    "total": 120,
+    "minForCalibration": 5,
+    "byQuestion": [
+      {
+        "question": "Q3",
+        "count": 120,
+        "calibrated": true
+      }
+    ]
+  },
+  "runtime_seconds": 3.66
+}
