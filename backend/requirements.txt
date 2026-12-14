@@ -1,9 +1,11 @@
-# Core API and validation
+# Core API, validation and data layer (Task 13)
 fastapi>=0.110.0
 uvicorn[standard]>=0.28.0
 pydantic>=2.0.0
+sqlmodel>=0.0.16
+python-multipart>=0.0.9
 
-# HTTP client for Ollama shim (Task 6 & 11)
+# HTTP client for the Ollama client (Task 13)
 httpx>=0.27.0
 
 # Vision and handwriting recognition (Task 3)

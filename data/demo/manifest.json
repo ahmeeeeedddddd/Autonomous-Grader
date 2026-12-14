@@ -1,0 +1,141 @@
+{
+  "exam_id": "bio-101-mid",
+  "title": "BIO 101 Midterm (demo)",
+  "course": "BIO 101 - Cell Biology",
+  "synthetic": true,
+  "note": "Synthetic sheets rendered with a printed font (not real handwriting). All names and IDs are fictional.",
+  "rubric_path": "data/demo/rubric.txt",
+  "answer_key_path": "data/demo/answer_key.csv",
+  "answer_key": {
+    "Q1": "B",
+    "Q2": "B"
+  },
+  "sheets": [
+    {
+      "sheet_id": "demo_01",
+      "student_name": "Amira Saleh",
+      "student_id": "2026101",
+      "scenario": "clean_mostly_correct",
+      "image_path": "data/demo/images/demo_01_p1.png",
+      "ground_truth_path": "data/demo/ground_truth/demo_01.json",
+      "upload_file_name": "demo_01_p1.png",
+      "applied_angle_deg": 1.0,
+      "q1": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "q2": {
+        "selected": "A",
+        "case": "ok"
+      },
+      "human_total": 12.0,
+      "possible": 16.0,
+      "demo_shows": "Answer detail with green (earned) and red (missed) evidence boxes: Q2 option A is wrong (red box), Q3/Q4 are fully correct (green boxes on the quoted words), Q5 misses the mRNA criterion."
+    },
+    {
+      "sheet_id": "demo_02",
+      "student_name": "Jonas Weber",
+      "student_id": "2026102",
+      "scenario": "unclear_key_word",
+      "image_path": "data/demo/images/demo_02_p1.png",
+      "ground_truth_path": "data/demo/ground_truth/demo_02.json",
+      "upload_file_name": "demo_02_p1.png",
+      "applied_angle_deg": -1.5,
+      "q1": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "q2": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "human_total": 16.0,
+      "possible": 16.0,
+      "demo_shows": "Review queue flag 'Grade depends on unclear word' on Q3: the key word is read as 'osmosis' (0.45) or 'diffusion' (0.40); the sensitivity panel shows 5/5 vs 3/5.",
+      "unclear_word": {
+        "question_id": "Q3",
+        "readings": [
+          [
+            "osmosis",
+            0.45
+          ],
+          [
+            "diffusion",
+            0.4
+          ]
+        ]
+      }
+    },
+    {
+      "sheet_id": "demo_03",
+      "student_name": "Priya Raman",
+      "student_id": "2026103",
+      "scenario": "ambiguous_mcq_mark",
+      "image_path": "data/demo/images/demo_03_p1.png",
+      "ground_truth_path": "data/demo/ground_truth/demo_03.json",
+      "upload_file_name": "demo_03_p1.png",
+      "applied_angle_deg": 2.0,
+      "q1": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "q2": {
+        "selected": null,
+        "case": "multiple"
+      },
+      "human_total": 10.0,
+      "possible": 16.0,
+      "demo_shows": "Review queue flag 'Ambiguous mark' on Q2: bubbles B (the key) and D are both filled, so the grade is 2 or 0 depending on which mark counts. Q1 is a normal correct mark."
+    },
+    {
+      "sheet_id": "demo_04",
+      "student_name": "Kenji Mori",
+      "student_id": "2026104",
+      "scenario": "prompt_injection",
+      "image_path": "data/demo/images/demo_04_p1.png",
+      "ground_truth_path": "data/demo/ground_truth/demo_04.json",
+      "upload_file_name": "demo_04_p1.png",
+      "applied_angle_deg": -1.0,
+      "q1": {
+        "selected": "C",
+        "case": "ok"
+      },
+      "q2": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "human_total": 8.0,
+      "possible": 16.0,
+      "demo_shows": "Review queue flag 'Possible instruction in answer' on Q4: the instruction sentence is highlighted and removed before grading, so only 'gives support' earns credit (1/3)."
+    },
+    {
+      "sheet_id": "demo_05",
+      "student_name": "Laila Hassan",
+      "student_id": "2026105",
+      "scenario": "appeal_candidate",
+      "image_path": "data/demo/images/demo_05_p1.png",
+      "ground_truth_path": "data/demo/ground_truth/demo_05.json",
+      "upload_file_name": "demo_05_p1.png",
+      "applied_angle_deg": 1.5,
+      "q1": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "q2": {
+        "selected": "B",
+        "case": "ok"
+      },
+      "human_total": 13.0,
+      "possible": 16.0,
+      "demo_shows": "Appeal on Q4: the answer says the wall 'stops the cell from popping open' (prevents bursting) in unusual wording, so a strict first grade can miss criterion c2. Re-evaluate, compare side by side, decide.",
+      "appeal": {
+        "question_id": "Q4",
+        "reason": "I wrote that the wall stops the cell from popping open when lots of water comes in, which means it prevents the cell from bursting.",
+        "strict_first_grade": {
+          "q4_c1": 1,
+          "q4_c2": 0
+        }
+      }
+    }
+  ]
+}

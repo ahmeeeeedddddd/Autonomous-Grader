@@ -10,11 +10,11 @@ The repository is structured as a monorepo containing the React frontend and a F
 
 ```
 GradeAssist/
-├── frontend/             # React + TypeScript + Vite + Tailwind CSS frontend
-├── backend/              # Python + FastAPI backend service (skeleton)
-├── docs/                 # Documentation & API Contract
-│   └── API_CONTRACT.md   # Complete REST API specification
-└── README.md             # This file
+â”œâ”€â”€ frontend/             # React + TypeScript + Vite + Tailwind CSS frontend
+â”œâ”€â”€ backend/              # Python + FastAPI backend service (Tasks 1-13)
+â”œâ”€â”€ docs/                 # Documentation & API Contract
+â”‚   â””â”€â”€ API_CONTRACT.md   # Complete REST API specification
+â””â”€â”€ README.md             # This file
 ```
 
 - **Frontend**: Clean presentation and workflow UI. Does **not** contain any AI, OCR, or image processing logic. Communicates with the backend exclusively through a typed API abstraction layer.
@@ -69,46 +69,58 @@ GradeAssist/
 
 ---
 
-## Backend Setup (Skeleton)
+## Backend Setup
+
+The backend (Task 13) is a FastAPI app with a SQLite database, a background grading-job runner and a client for the local Ollama model. It runs the whole pipeline (Tasks 2–12) on uploaded exam photos.
 
 ### Prerequisites
-- Python 3.10+
-- pip
+- Python 3.10+ (3.12 recommended)
+- [Ollama](https://ollama.com) with a model pulled, e.g. `ollama pull qwen2.5:3b` (fits a 4 GB GPU)
 
 ### Running the Backend
 
-1. Navigate to the backend directory:
+1. Create a virtual environment and install requirements (from `backend/`):
    ```bash
-   cd backend
-   ```
-
-2. Create and activate a virtual environment:
-   ```bash
-   # On macOS/Linux:
-   python3 -m venv venv
-   source venv/bin/activate
-
-   # On Windows (PowerShell):
    python -m venv venv
-   .\venv\Scripts\Activate.ps1
+   .\venv\Scripts\Activate.ps1        # Windows PowerShell
+   # source venv/bin/activate         # macOS/Linux
+   pip install -r requirements-dev.txt   # runtime + pytest + matplotlib
    ```
 
-3. Install requirements:
+2. Start Ollama, then the API:
    ```bash
-   pip install -r requirements.txt
+   uvicorn app.main:app --port 8000
    ```
+   Add `--host 0.0.0.0` to open it from a phone on the same Wi-Fi, and set `VITE_API_BASE_URL=http://<your-PC-IP>:8000` in `frontend/.env`.
 
-4. Start the FastAPI server:
-   ```bash
-   uvicorn app.main:app --reload --port 8000
-   ```
-
-5. Verify:
+3. Verify:
    - Health check: [http://localhost:8000/health](http://localhost:8000/health)
-   - Interactive Swagger API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+   - Swagger API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+   - Local model status: [http://localhost:8000/api/v1/settings/ollama/status](http://localhost:8000/api/v1/settings/ollama/status)
+
+### Configuration (environment variables)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server |
+| `OLLAMA_MODEL` | `qwen2.5:3b` | Default model (the professor can change it in Settings) |
+| `GRADEASSIST_STORAGE_DIR` | `backend/storage` | Database, uploaded photos, masked pages, anonymizer mapping (gitignored) |
+| `GRADEASSIST_DATABASE_URL` | SQLite file in the storage dir | Any SQLAlchemy URL |
+| `GRADEASSIST_FAKE_MODELS` | off | `1` = offline mode: a keyword grader and ground-truth transcripts replace Ollama and handwriting recognition. For UI testing and demos without a GPU; **never** used for reported results. |
+| `GRADEASSIST_RUN_SENSITIVITY` | on | Task 9 re-grading of unclear words (more model calls) |
+| `GRADEASSIST_LLM_INJECTION_DETECTOR` | off | Add the model-based Task 7 detector on top of the rules |
+
+Student names are kept only in `storage/anonymizer_mapping.json`; graders and reviewers see anonymous codes and name-masked page images.
+
+### Tests
+
+```bash
+cd backend
+python -m pytest tests -q
+```
+The API tests run fully offline (fake model and fake handwriting recognition injected through `create_app(settings, runtime)`).
 
 ---
-
 ## API Contract
 
 Refer to [docs/API_CONTRACT.md](docs/API_CONTRACT.md) for the complete list of endpoints, request bodies, query parameters, and response schemas.
