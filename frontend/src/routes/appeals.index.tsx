@@ -40,7 +40,7 @@ function Appeals() {
       ) : !q.data?.length ? (
         <EmptyState title="No appeals" text="Students haven't contested any marks." />
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {q.data.map((ap) => {
             const [tone, text] = appealBadge(ap);
             return (
@@ -48,7 +48,7 @@ function Appeals() {
                 key={ap.id}
                 to="/appeals/$appealId"
                 params={{ appealId: ap.id }}
-                className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-card hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-card hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">

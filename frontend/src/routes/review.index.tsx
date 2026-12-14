@@ -161,7 +161,7 @@ function Review() {
           }
         />
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {items.map((a) => {
             const label = (!anonymous && nameOf(a.studentId)) || a.studentCode || "Student";
             return (
@@ -169,7 +169,7 @@ function Review() {
                 key={a.id}
                 to="/review/$answerId"
                 params={{ answerId: a.id }}
-                className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-card transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-card transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">
