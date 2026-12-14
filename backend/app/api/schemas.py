@@ -1,7 +1,4 @@
-"""Response and request models mirroring frontend/src/api/types.ts and docs/API_CONTRACT.md.
-
-Field names are camelCase on purpose: they are the exact JSON keys the frontend reads.
-"""
+"""API request/response models (camelCase JSON keys matching frontend/src/api/types.ts)."""
 
 from typing import Literal, Optional
 
@@ -9,17 +6,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ExamStatus = Literal["processing", "review", "completed"]
 StudentStatus = Literal["graded", "grading", "queued", "review"]
-FlagReason = Literal[
-    "Unclear handwriting",
-    "Ambiguous mark",
-    "Grade depends on unclear word",
-    "Possible instruction in answer",
-]
+FlagReason = Literal["Unclear handwriting", "Ambiguous mark", "Grade depends on unclear word", "Possible instruction in answer"]
 AppealStatus = Literal["open", "stable", "changed"]
 JobStatus = Literal["queued", "running", "done", "failed"]
 
 
-# Base model that rejects unknown request fields only where we choose to; responses stay strict.
 class ApiModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -310,3 +301,4 @@ class CorrectionStats(ApiModel):
 
 class Health(ApiModel):
     status: str
+

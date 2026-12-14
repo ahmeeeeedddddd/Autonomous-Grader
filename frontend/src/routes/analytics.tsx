@@ -1,41 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Download, Loader2 } from "lucide-react";
+import { Download } from "lucide-react";
 import { toast } from "sonner";
 import { api, describeError, type ExportFormat } from "@/api";
-import { PageHeader, Panel, Skeleton, EmptyState, ErrorState, btn } from "@/components/app/ui";
+import {
+  ActionBtn,
+  EmptyState,
+  ErrorState,
+  PageHeader,
+  Panel,
+  Skeleton,
+} from "@/components/app/ui";
+import { pageMeta } from "@/lib/utils";
 
 export const Route = createFileRoute("/analytics")({
-  head: () => ({
-    meta: [
-      { title: "Class analytics · GradeAssist" },
-      {
-        name: "description",
-        content: "Strong and weak topics, misconceptions and common wrong answers.",
-      },
-      { property: "og:title", content: "Class analytics · GradeAssist" },
-      {
-        property: "og:description",
-        content: "Strong and weak topics, misconceptions and common wrong answers.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () =>
+    pageMeta("Class analytics", "Strong and weak topics, misconceptions and common wrong answers."),
   component: Analytics,
 });
 
-const FORMATS: { format: ExportFormat; label: string }[] = [
-  { format: "html", label: "HTML" },
-  { format: "json", label: "JSON" },
-  { format: "csv", label: "CSV" },
-];
+const FORMATS: ExportFormat[] = ["html", "json", "csv"];
 
 function Analytics() {
   const exams = useQuery({ queryKey: ["exams"], queryFn: () => api.listExams() });
   const [picked, setPicked] = useState<string | null>(null);
-  // Default to the first exam that has graded answers (export needs one exam).
   const examId =
     picked ?? exams.data?.find((e) => e.graded > 0)?.id ?? exams.data?.[0]?.id ?? undefined;
   const exam = exams.data?.find((e) => e.id === examId);
@@ -46,16 +35,13 @@ function Analytics() {
     enabled: !exams.isLoading,
   });
   const d = q.data;
-
   const exporter = useMutation({
     mutationFn: (format: ExportFormat) => api.exportAnalytics(format, examId),
     onSuccess: (name) => toast.success("Report downloaded", { description: name }),
     onError: (err) => toast.error("Export failed", { description: describeError(err) }),
   });
 
-  const empty =
-    d && d.topics.length === 0 && d.misconceptions.length === 0 && d.mcWrong.length === 0;
-
+  const empty = d && !d.topics.length && !d.misconceptions.length && !d.mcWrong.length;
   return (
     <>
       <PageHeader
@@ -63,25 +49,18 @@ function Analytics() {
         subtitle={exam ? [exam.course, exam.title].filter(Boolean).join(" · ") : "All exams"}
         action={
           <div className="flex flex-wrap gap-2" role="group" aria-label="Export report">
-            {FORMATS.map(({ format, label }) => (
-              <button
+            {FORMATS.map((format) => (
+              <ActionBtn
                 key={format}
-                type="button"
+                variant={format === "html" ? "primary" : "outline"}
                 onClick={() => exporter.mutate(format)}
                 disabled={!examId || exporter.isPending || !d || Boolean(empty)}
-                aria-label={`Export report as ${label}`}
-                className={
-                  (format === "html" ? btn.primary : btn.outline) +
-                  " disabled:cursor-not-allowed disabled:opacity-50"
-                }
+                loading={exporter.isPending && exporter.variables === format}
+                aria-label={`Export report as ${format.toUpperCase()}`}
+                icon={<Download className="h-5 w-5" />}
               >
-                {exporter.isPending && exporter.variables === format ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <Download className="h-5 w-5" />
-                )}
-                {label}
-              </button>
+                {format.toUpperCase()}
+              </ActionBtn>
             ))}
           </div>
         }
@@ -107,7 +86,7 @@ function Analytics() {
       )}
       {exams.isError ? (
         <ErrorState error={exams.error} onRetry={() => exams.refetch()} />
-      ) : exams.data && exams.data.length === 0 ? (
+      ) : exams.data && !exams.data.length ? (
         <EmptyState title="No exams yet" text="Analytics appear once an exam has been graded." />
       ) : q.isError ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
@@ -150,7 +129,7 @@ function Analytics() {
             </Panel>
             <Panel>
               <p className="mb-4 font-medium">Most chosen wrong options</p>
-              {d.mcWrong.length === 0 ? (
+              {!d.mcWrong.length ? (
                 <p className="text-sm text-muted-foreground">No multiple-choice data.</p>
               ) : (
                 d.mcWrong.map((m) => (
@@ -168,7 +147,7 @@ function Analytics() {
             </Panel>
           </div>
           <h2 className="mb-3 mt-6 text-lg font-semibold">Common misconceptions</h2>
-          {d.misconceptions.length === 0 ? (
+          {!d.misconceptions.length ? (
             <p className="text-sm text-muted-foreground">No common misconceptions found.</p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-3">

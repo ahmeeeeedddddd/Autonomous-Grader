@@ -1,31 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { RefreshCw, Check, X, Loader2 } from "lucide-react";
+import { Check, RefreshCw, X } from "lucide-react";
 import { toast } from "sonner";
 import { api, describeError, type AppealItem } from "@/api";
 import { appealBadge } from "@/components/app/appeal-status";
 import {
-  PageHeader,
-  Panel,
-  StatusBadge,
-  Skeleton,
+  ActionBtn,
+  btn,
   EmptyState,
   ErrorState,
-  btn,
+  PageHeader,
+  Panel,
+  Skeleton,
+  StatusBadge,
 } from "@/components/app/ui";
+import { pageMeta } from "@/lib/utils";
 
 export const Route = createFileRoute("/appeals/$appealId")({
-  head: () => ({
-    meta: [
-      { title: "Appeal detail · GradeAssist" },
-      { name: "description", content: "Re-evaluate a contested mark and compare results." },
-      { property: "og:title", content: "Appeal detail · GradeAssist" },
-      { property: "og:description", content: "Re-evaluate a contested mark and compare results." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageMeta("Appeal detail", "Re-evaluate a contested mark and compare results."),
   component: AppealDetail,
 });
 
@@ -44,7 +37,6 @@ function AppealDetail() {
   const reevaluate = useMutation({
     mutationFn: () => api.reevaluateAppeal(appealId),
     onSuccess: (res) => {
-      // Show the result straight away; the refetch then brings the persisted fields.
       const current = qc.getQueryData<AppealItem | null>(["appeal", appealId]);
       if (current) {
         qc.setQueryData<AppealItem>(["appeal", appealId], {
@@ -82,7 +74,7 @@ function AppealDetail() {
   if (q.isLoading) return <Skeleton className="h-80" />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const ap = q.data;
-  if (!ap)
+  if (!ap) {
     return (
       <EmptyState
         title="Appeal not found"
@@ -94,6 +86,7 @@ function AppealDetail() {
         }
       />
     );
+  }
 
   const evaluated = ap.reevaluated != null;
   const decided = ap.decision != null;
@@ -122,7 +115,7 @@ function AppealDetail() {
           type="button"
           onClick={() => reevaluate.mutate()}
           disabled={reevaluate.isPending || decided}
-          className={btn.primary + " disabled:cursor-not-allowed disabled:opacity-50"}
+          className={btn.primary}
         >
           <RefreshCw className={"h-5 w-5 " + (reevaluate.isPending ? "animate-spin" : "")} />
           {reevaluate.isPending
@@ -132,7 +125,6 @@ function AppealDetail() {
               : "Re-evaluate"}
         </button>
       </Panel>
-
       <div className="grid gap-4 sm:grid-cols-2">
         <Panel>
           <p className="text-sm text-muted-foreground">Original</p>
@@ -150,75 +142,60 @@ function AppealDetail() {
           )}
         </Panel>
       </div>
-
-      {evaluated && (
-        <>
-          {ap.justification && (
-            <Panel className="mt-4">
-              <p className="font-medium">Justification</p>
-              <p className="mt-1 text-muted-foreground">{ap.justification}</p>
-            </Panel>
-          )}
-          {comparison.length > 0 && (
-            <Panel className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[32rem] text-left text-sm">
-                <caption className="mb-3 text-left text-base font-medium">
-                  Per-criterion comparison
-                </caption>
-                <thead className="text-muted-foreground">
-                  <tr className="border-b">
-                    <th scope="col" className="py-2 pr-3 font-medium">
-                      Criterion
-                    </th>
-                    <th scope="col" className="py-2 pr-3 font-medium">
-                      Original
-                    </th>
-                    <th scope="col" className="py-2 pr-3 font-medium">
-                      Re-evaluated
-                    </th>
-                    <th scope="col" className="py-2 font-medium">
-                      Change
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparison.map((r) => (
-                    <tr key={r.criterionId} className="border-b align-top last:border-0">
-                      <th scope="row" className="py-3 pr-3 font-medium">
-                        {r.label}
-                      </th>
-                      <td className="py-3 pr-3">
-                        <span className="font-medium">
-                          {r.original}/{r.possible}
-                        </span>
-                        <span className="block text-muted-foreground">
-                          {r.originalJustification}
-                        </span>
-                      </td>
-                      <td className="py-3 pr-3">
-                        <span className="font-medium">
-                          {r.reevaluated}/{r.possible}
-                        </span>
-                        <span className="block text-muted-foreground">
-                          {r.reevaluatedJustification}
-                        </span>
-                      </td>
-                      <td className="py-3">
-                        <StatusBadge
-                          tone={r.delta > 0 ? "success" : r.delta < 0 ? "danger" : "neutral"}
-                        >
-                          {r.delta > 0 ? `+${r.delta}` : r.delta}
-                        </StatusBadge>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Panel>
-          )}
-        </>
+      {evaluated && ap.justification && (
+        <Panel className="mt-4">
+          <p className="font-medium">Justification</p>
+          <p className="mt-1 text-muted-foreground">{ap.justification}</p>
+        </Panel>
       )}
-
+      {evaluated && comparison.length > 0 && (
+        <Panel className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[32rem] text-left text-sm">
+            <caption className="mb-3 text-left text-base font-medium">
+              Per-criterion comparison
+            </caption>
+            <thead className="text-muted-foreground">
+              <tr className="border-b">
+                {["Criterion", "Original", "Re-evaluated", "Change"].map((h) => (
+                  <th key={h} scope="col" className="py-2 pr-3 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map((r) => (
+                <tr key={r.criterionId} className="border-b align-top last:border-0">
+                  <th scope="row" className="py-3 pr-3 font-medium">
+                    {r.label}
+                  </th>
+                  <td className="py-3 pr-3">
+                    <span className="font-medium">
+                      {r.original}/{r.possible}
+                    </span>
+                    <span className="block text-muted-foreground">{r.originalJustification}</span>
+                  </td>
+                  <td className="py-3 pr-3">
+                    <span className="font-medium">
+                      {r.reevaluated}/{r.possible}
+                    </span>
+                    <span className="block text-muted-foreground">
+                      {r.reevaluatedJustification}
+                    </span>
+                  </td>
+                  <td className="py-3">
+                    <StatusBadge
+                      tone={r.delta > 0 ? "success" : r.delta < 0 ? "danger" : "neutral"}
+                    >
+                      {r.delta > 0 ? `+${r.delta}` : r.delta}
+                    </StatusBadge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+      )}
       <Panel className="mt-4">
         <p className="font-medium">Your decision</p>
         {decided ? (
@@ -245,32 +222,23 @@ function AppealDetail() {
               className="mt-1 w-full rounded-xl border bg-background p-3"
             />
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <button
-                type="button"
+              <ActionBtn
                 onClick={() => decide.mutate(true)}
                 disabled={!evaluated || decide.isPending}
-                className={btn.primary + " disabled:cursor-not-allowed disabled:opacity-50"}
+                loading={decide.isPending && decide.variables === true}
+                icon={<Check className="h-5 w-5" />}
               >
-                {decide.isPending && decide.variables === true ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <Check className="h-5 w-5" />
-                )}
                 Accept re-evaluated grade
-              </button>
-              <button
-                type="button"
+              </ActionBtn>
+              <ActionBtn
+                variant="outline"
                 onClick={() => decide.mutate(false)}
                 disabled={!evaluated || decide.isPending}
-                className={btn.outline + " disabled:cursor-not-allowed disabled:opacity-50"}
+                loading={decide.isPending && decide.variables === false}
+                icon={<X className="h-5 w-5" />}
               >
-                {decide.isPending && decide.variables === false ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <X className="h-5 w-5" />
-                )}
                 Reject, keep original
-              </button>
+              </ActionBtn>
             </div>
           </>
         )}

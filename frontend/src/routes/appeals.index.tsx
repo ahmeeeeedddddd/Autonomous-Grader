@@ -4,31 +4,21 @@ import { ChevronRight } from "lucide-react";
 import { api } from "@/api";
 import { appealBadge } from "@/components/app/appeal-status";
 import { useApp } from "@/components/app/app-context";
-import { PageHeader, StatusBadge, ListSkeleton, EmptyState, ErrorState } from "@/components/app/ui";
+import { EmptyState, ErrorState, ListSkeleton, PageHeader, StatusBadge } from "@/components/app/ui";
+import { pageMeta } from "@/lib/utils";
 
 export const Route = createFileRoute("/appeals/")({
-  head: () => ({
-    meta: [
-      { title: "Appeals · GradeAssist" },
-      { name: "description", content: "Student appeals on contested marks." },
-      { property: "og:title", content: "Appeals · GradeAssist" },
-      { property: "og:description", content: "Student appeals on contested marks." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageMeta("Appeals", "Student appeals on contested marks."),
   component: Appeals,
 });
 
 function Appeals() {
   const q = useQuery({ queryKey: ["appeals"], queryFn: () => api.listAppeals() });
-  // AppealItem carries only studentId: look up the code / name from the roster.
   const students = useQuery({ queryKey: ["students", "all"], queryFn: () => api.listStudents() });
   const { anonymous } = useApp();
   const label = (studentId: string) => {
     const s = students.data?.find((x) => x.id === studentId);
-    if (!s) return students.isLoading ? "…" : "Student";
-    return anonymous ? s.code : s.name;
+    return !s ? (students.isLoading ? "…" : "Student") : anonymous ? s.code : s.name;
   };
   return (
     <>

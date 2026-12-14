@@ -1,6 +1,6 @@
 # GradeAssist Consolidated Evaluation Results
 
-> **Transparency note:** All sheet evaluations use synthetic printed BIO 101 sheets (`data/synthetic/` and `data/demo/`). Tasks 5 and 7 also include live `qwen2.5:3b` runs by teammates; Tasks 10, 11, and 15 end-to-end curves use offline deterministic simulations unless `--live` is run with Ollama installed. Task 3 HTR CER/WER is not measured because `data/raw/` contains no real handwritten exam sheets.
+> **Transparency note:** Sheet evaluations use synthetic printed BIO 101 sheets (`data/synthetic/` and `data/demo/`). Task 3 HTR CER/WER is unmeasured (`data/raw/` empty).
 
 | Task | Metric | Value | Target | Meets Target | Data / Mode | Source | Notes |
 |---|---|---|---|---|---|---|---|

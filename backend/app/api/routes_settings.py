@@ -9,7 +9,6 @@ from app.services.context import AppContext
 router = APIRouter(prefix="/api/v1", tags=["settings"])
 
 
-# Current settings: the saved model (or the default) and the anonymous-grading default.
 def current_settings(session: Session, ctx: AppContext) -> api.AppSettings:
     return api.AppSettings(
         model=read_setting(session, "model", ctx.settings.default_model),
@@ -17,23 +16,18 @@ def current_settings(session: Session, ctx: AppContext) -> api.AppSettings:
     )
 
 
-# GET /settings/models: models installed in the local Ollama ([] when it is not running).
 @router.get("/settings/models", response_model=list[str])
 def list_models(ctx: AppContext = Depends(get_ctx)) -> list[str]:
     return ctx.runtime.list_models()
 
 
-# GET /settings
 @router.get("/settings", response_model=api.AppSettings)
 def get_settings_route(ctx: AppContext = Depends(get_ctx), session: Session = Depends(get_session)) -> api.AppSettings:
     return current_settings(session, ctx)
 
 
-# PUT /settings: update any subset; the model must be installed.
 @router.put("/settings", response_model=api.AppSettings)
-def update_settings(
-    payload: api.AppSettingsUpdate, ctx: AppContext = Depends(get_ctx), session: Session = Depends(get_session)
-) -> api.AppSettings:
+def update_settings(payload: api.AppSettingsUpdate, ctx: AppContext = Depends(get_ctx), session: Session = Depends(get_session)) -> api.AppSettings:
     if payload.model is not None:
         models = ctx.runtime.list_models()
         if not models:
@@ -47,8 +41,7 @@ def update_settings(
     return current_settings(session, ctx)
 
 
-# GET /settings/ollama/status: is the local model reachable and is the selected model installed?
 @router.get("/settings/ollama/status", response_model=api.OllamaStatus)
 def ollama_status(ctx: AppContext = Depends(get_ctx), session: Session = Depends(get_session)) -> api.OllamaStatus:
-    model = current_settings(session, ctx).model
-    return api.OllamaStatus.model_validate(ctx.runtime.status(model))
+    return api.OllamaStatus.model_validate(ctx.runtime.status(current_settings(session, ctx).model))
+

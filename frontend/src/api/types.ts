@@ -20,9 +20,7 @@ export interface Exam {
   graded: number;
   needsReview: number;
   appeals: number;
-  /** Total points available (sum of all question points). `0` until a rubric is saved. */
   maxScore?: number;
-  /** Most recent grading job for this exam. */
   latestJobId?: string | null;
 }
 
@@ -32,7 +30,6 @@ export interface Student {
   name: string;
   status: StudentStatus;
   score?: number | null;
-  /** Same as the exam's `maxScore`. */
   possible?: number;
 }
 
@@ -80,36 +77,13 @@ export interface AnswerDetail {
   boxes: BoundingBox[];
   sensitivity?: AnswerSensitivity | null;
   injection?: string | null;
-  /** Path (relative to the API base URL) of the name-masked page image. Boxes are % of it. */
   pageImageUrl?: string | null;
-  /** Anonymous code, e.g. "Student 014". */
   studentCode?: string;
-  /** `true` once the professor saved a grade for it. */
   reviewed?: boolean;
 }
 
-// For backwards-compatibility with existing code
 export type Answer = AnswerDetail;
 export type Box = BoundingBox;
-
-export interface AppealItem {
-  id: string;
-  answerId: string;
-  studentId: string;
-  question: string;
-  reason: string;
-  original: number;
-  possible: number;
-  reevaluated?: number | null;
-  status: AppealStatus;
-  /** Verdict summary after re-evaluation. */
-  justification?: string | null;
-  /** Side-by-side per-criterion comparison after re-evaluation. */
-  comparison?: AppealComparisonRow[] | null;
-  /** Professor's decision on the re-evaluated grade. */
-  decision?: AppealDecision | null;
-}
-export type Appeal = AppealItem;
 
 export interface AppealComparisonRow {
   criterionId: string;
@@ -121,6 +95,22 @@ export interface AppealComparisonRow {
   originalJustification: string;
   reevaluatedJustification: string;
 }
+
+export interface AppealItem {
+  id: string;
+  answerId: string;
+  studentId: string;
+  question: string;
+  reason: string;
+  original: number;
+  possible: number;
+  reevaluated?: number | null;
+  status: AppealStatus;
+  justification?: string | null;
+  comparison?: AppealComparisonRow[] | null;
+  decision?: AppealDecision | null;
+}
+export type Appeal = AppealItem;
 
 export interface CreateAppealPayload {
   answerId: string;
@@ -155,7 +145,6 @@ export interface ClassAnalytics {
   summary: string;
 }
 
-/** Server-side settings (`GET/PUT /api/v1/settings`). Dark mode stays client-only. */
 export interface AppSettings {
   model: string;
   anonymous: boolean;
@@ -173,7 +162,6 @@ export interface OllamaStatus {
 export interface UploadSubmission {
   studentId: number;
   fileNames: string[];
-  /** Student's real name, kept only in the anonymizer mapping. */
   name?: string;
 }
 
@@ -183,7 +171,6 @@ export interface UploadExamPayload {
   submissions: UploadSubmission[];
 }
 
-/** Per-page image quality check returned by the multipart upload. */
 export interface UploadedPage {
   studentId: number;
   fileName: string;
@@ -195,7 +182,6 @@ export interface UploadedPage {
 export interface UploadExamResponse {
   examId: string;
   status: ExamStatus;
-  /** Only present for the multipart form. */
   pages?: UploadedPage[];
 }
 
@@ -237,7 +223,6 @@ export interface ReviewQueueFilters {
   reason?: string;
   question?: string;
   examId?: string;
-  /** Default false: only flagged answers not yet reviewed. */
   includeReviewed?: boolean;
 }
 
@@ -252,15 +237,10 @@ export interface CorrectionStats {
   byQuestion: { question: string; count: number; calibrated: boolean }[];
 }
 
-// ---------------------------------------------------------------------------
-// Grading jobs (contract 8.2)
-// ---------------------------------------------------------------------------
-
 export interface GradingJob {
   id: string;
   examId: string;
   status: JobStatus;
-  /** Integer 0-100. */
   progress: number;
   currentStep: string | null;
   error: string | null;
@@ -272,10 +252,6 @@ export interface StartGradingResponse {
   jobId: string;
   status: JobStatus;
 }
-
-// ---------------------------------------------------------------------------
-// Rubric and answer key (contract 8.3)
-// ---------------------------------------------------------------------------
 
 export interface RubricMcQuestion {
   q: string;
@@ -301,7 +277,6 @@ export interface AnswerKeySuggestion {
 }
 
 export interface AnswerKeySuggestResponse {
-  /** Suggested keys are never confirmed. */
   mcKeys: MultipleChoiceKey[];
   suggestions: AnswerKeySuggestion[];
 }

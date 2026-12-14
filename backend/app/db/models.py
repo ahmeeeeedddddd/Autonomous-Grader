@@ -5,17 +5,14 @@ from sqlalchemy import JSON, Column
 from sqlmodel import Field, SQLModel
 
 
-# Current UTC time, used for created/updated timestamps.
 def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-# JSON column helper so Pydantic payloads can be stored as-is.
-def _json_field(default_factory=dict) -> Any:
-    return Field(default_factory=default_factory, sa_column=Column(JSON))
+def _json_field(default: Any = dict) -> Any:
+    return Field(default=None, sa_column=Column(JSON)) if default is None else Field(default_factory=default, sa_column=Column(JSON))
 
 
-# One exam: metadata, the raw rubric text, and the parsed questions (list[Question] as JSON).
 class ExamRow(SQLModel, table=True):
     __tablename__ = "exams"
     id: str = Field(primary_key=True)
@@ -27,7 +24,7 @@ class ExamRow(SQLModel, table=True):
     created_at: datetime = Field(default_factory=utcnow)
 
 
-# One student submission. The real name is NOT stored here; it lives only in the anonymizer mapping.
+# Real student names live only in the anonymizer mapping file, never in SQLite.
 class StudentRow(SQLModel, table=True):
     __tablename__ = "students"
     id: str = Field(primary_key=True)
@@ -38,7 +35,6 @@ class StudentRow(SQLModel, table=True):
     status: str = "queued"
 
 
-# One uploaded page image with its quality check and, after preprocessing, masked image and regions.
 class PageRow(SQLModel, table=True):
     __tablename__ = "pages"
     id: str = Field(primary_key=True)
@@ -56,7 +52,6 @@ class PageRow(SQLModel, table=True):
     processed: bool = False
 
 
-# One graded answer (one question for one student) with every pipeline output stored as JSON.
 class AnswerRow(SQLModel, table=True):
     __tablename__ = "answers"
     id: str = Field(primary_key=True)
@@ -68,12 +63,12 @@ class AnswerRow(SQLModel, table=True):
     result: dict = _json_field(dict)
     model_result: dict = _json_field(dict)
     words: list = _json_field(list)
-    mcq_mark: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    mcq_mark: Optional[dict] = _json_field(None)
     option_analyses: list = _json_field(list)
-    region_bbox: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    region_bbox: Optional[dict] = _json_field(None)
     evidence: list = _json_field(list)
-    uncertainty: Optional[dict] = Field(default=None, sa_column=Column(JSON))
-    injection: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    uncertainty: Optional[dict] = _json_field(None)
+    injection: Optional[dict] = _json_field(None)
     flagged: bool = False
     priority: int = 0
     reviewed: bool = False
@@ -81,7 +76,6 @@ class AnswerRow(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=utcnow)
 
 
-# One professor correction of one criterion (feeds Task 10). Source is "review" or "appeal".
 class OverrideRow(SQLModel, table=True):
     __tablename__ = "overrides"
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -98,7 +92,6 @@ class OverrideRow(SQLModel, table=True):
     created_at: datetime = Field(default_factory=utcnow)
 
 
-# One student appeal against an answer's grade, with the Task 11 re-evaluation result.
 class AppealRow(SQLModel, table=True):
     __tablename__ = "appeals"
     id: str = Field(primary_key=True)
@@ -108,13 +101,12 @@ class AppealRow(SQLModel, table=True):
     question_id: str
     reason: str
     status: str = "open"
-    result: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    result: Optional[dict] = _json_field(None)
     decision: Optional[str] = None
     decision_comment: str = ""
     created_at: datetime = Field(default_factory=utcnow)
 
 
-# One background grading job with progress reporting.
 class JobRow(SQLModel, table=True):
     __tablename__ = "jobs"
     id: str = Field(primary_key=True)
@@ -128,8 +120,8 @@ class JobRow(SQLModel, table=True):
     finished_at: Optional[datetime] = None
 
 
-# Simple key/value store for app settings (selected model, anonymous default).
 class SettingRow(SQLModel, table=True):
     __tablename__ = "settings"
     key: str = Field(primary_key=True)
     value: str
+
