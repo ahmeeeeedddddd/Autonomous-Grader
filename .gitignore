@@ -57,3 +57,19 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# GradeAssist runtime data (Task 13): database, uploaded photos, masked pages, and the
+# anonymizer mapping that links anonymous codes to real student names. Never commit these.
+backend/storage/
+data/synthetic/
+*.db
+*.sqlite
+*.db-wal
+*.db-shm
+anonymizer_mapping.json
+.env
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
