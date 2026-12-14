@@ -1,13 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, CheckCircle2, ChevronRight, Plus, Scale } from "lucide-react";
-import type { ReactNode } from "react";
+import { Plus, CheckCircle2, AlertTriangle, Scale, ChevronRight } from "lucide-react";
 import { api } from "@/api";
-import { btn, EmptyState, ErrorState, ListSkeleton, PageHeader, Panel, StatusBadge } from "@/components/app/ui";
-import { pageMeta } from "@/lib/utils";
+import {
+  PageHeader,
+  Panel,
+  StatusBadge,
+  ListSkeleton,
+  EmptyState,
+  ErrorState,
+  btn,
+} from "@/components/app/ui";
 
 export const Route = createFileRoute("/")({
-  head: () => pageMeta("Dashboard", "Your exams, grading status and items needing review."),
+  head: () => ({
+    meta: [
+      { title: "Dashboard · GradeAssist" },
+      { name: "description", content: "Your exams, grading status and items needing review." },
+      { property: "og:title", content: "Dashboard · GradeAssist" },
+      {
+        property: "og:description",
+        content: "Your exams, grading status and items needing review.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Dashboard,
 });
 
@@ -34,12 +52,24 @@ function Dashboard() {
         }
       />
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <Stat icon={<CheckCircle2 className="h-5 w-5 text-success" />} label="Graded" value={sum("graded")} />
+        <Stat
+          icon={<CheckCircle2 className="h-5 w-5 text-success" />}
+          label="Graded"
+          value={sum("graded")}
+        />
         <Link to="/review">
-          <Stat icon={<AlertTriangle className="h-5 w-5 text-warning" />} label="Needs review" value={sum("needsReview")} />
+          <Stat
+            icon={<AlertTriangle className="h-5 w-5 text-warning" />}
+            label="Needs review"
+            value={sum("needsReview")}
+          />
         </Link>
         <Link to="/appeals">
-          <Stat icon={<Scale className="h-5 w-5 text-primary" />} label="Appeals" value={sum("appeals")} />
+          <Stat
+            icon={<Scale className="h-5 w-5 text-primary" />}
+            label="Appeals"
+            value={sum("appeals")}
+          />
         </Link>
       </div>
       <h2 className="mb-3 text-lg font-semibold">Exams</h2>
@@ -61,7 +91,7 @@ function Dashboard() {
         <div className="grid gap-3">
           {exams.map((e) => {
             const [tone, label] = statusMap[e.status] ?? statusMap.processing;
-            const cls =
+            const className =
               "group rounded-2xl border bg-card p-5 shadow-card transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
             const body = (
               <div className="flex items-center justify-between gap-3">
@@ -80,18 +110,19 @@ function Dashboard() {
             );
             if (e.status === "review") {
               return (
-                <Link key={e.id} to="/review" search={{ examId: e.id }} className={cls}>
+                <Link key={e.id} to="/review" search={{ examId: e.id }} className={className}>
                   {body}
                 </Link>
               );
             }
+            // A new exam with no grading job yet still needs its rubric.
             const needsRubric = e.status === "processing" && !e.latestJobId;
             return (
               <Link
                 key={e.id}
                 to={needsRubric ? "/exams/$examId/rubric" : "/exams/$examId/progress"}
                 params={{ examId: e.id }}
-                className={cls}
+                className={className}
               >
                 {body}
               </Link>
@@ -102,8 +133,7 @@ function Dashboard() {
     </>
   );
 }
-
-function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: number }) {
+function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
     <Panel className="flex items-center gap-4 transition hover:border-primary">
       <span className="grid h-11 w-11 place-items-center rounded-xl bg-muted">{icon}</span>
@@ -114,4 +144,3 @@ function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: n
     </Panel>
   );
 }
-

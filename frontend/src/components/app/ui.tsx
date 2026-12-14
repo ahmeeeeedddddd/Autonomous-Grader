@@ -1,7 +1,7 @@
-import { AlertTriangle, CheckCircle2, Inbox, Loader2, XCircle } from "lucide-react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { describeError } from "@/api/client";
+import { AlertTriangle, CheckCircle2, XCircle, Loader2, Inbox } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { describeError } from "@/api/client";
 
 export function PageHeader({
   title,
@@ -22,13 +22,11 @@ export function PageHeader({
     </div>
   );
 }
-
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <div className={cn("rounded-2xl border bg-card p-5 shadow-card", className)}>{children}</div>
   );
 }
-
 type Tone = "success" | "warning" | "danger" | "info" | "neutral";
 const tones: Record<Tone, string> = {
   success: "bg-success-soft text-success",
@@ -44,7 +42,6 @@ const icons: Record<Tone, ReactNode> = {
   info: <Loader2 className="h-3.5 w-3.5" />,
   neutral: null,
 };
-
 export function StatusBadge({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
     <span
@@ -58,7 +55,6 @@ export function StatusBadge({ tone, children }: { tone: Tone; children: ReactNod
     </span>
   );
 }
-
 export function Confidence({ value }: { value: number }) {
   const tone: Tone = value >= 0.8 ? "success" : value >= 0.55 ? "warning" : "danger";
   return (
@@ -67,11 +63,9 @@ export function Confidence({ value }: { value: number }) {
     </StatusBadge>
   );
 }
-
 export function Skeleton({ className }: { className?: string }) {
   return <div className={cn("animate-pulse rounded-xl bg-muted", className)} />;
 }
-
 export function ListSkeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div className="space-y-3" aria-busy="true">
@@ -81,7 +75,6 @@ export function ListSkeleton({ rows = 3 }: { rows?: number }) {
     </div>
   );
 }
-
 export function EmptyState({
   title,
   text,
@@ -100,7 +93,6 @@ export function EmptyState({
     </Panel>
   );
 }
-
 export function ErrorState({ onRetry, error }: { onRetry?: () => void; error?: unknown }) {
   return (
     <Panel className="py-10 text-center">
@@ -108,7 +100,7 @@ export function ErrorState({ onRetry, error }: { onRetry?: () => void; error?: u
       <p className="font-medium" role="alert">
         Couldn't load this data.
       </p>
-      {error != null && (
+      {error !== undefined && error !== null && (
         <p className="mt-1 text-sm text-muted-foreground">{describeError(error)}</p>
       )}
       {onRetry && (
@@ -119,39 +111,11 @@ export function ErrorState({ onRetry, error }: { onRetry?: () => void; error?: u
     </Panel>
   );
 }
-
-const baseBtn =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
-
 export const btn = {
-  primary: `${baseBtn} bg-primary text-primary-foreground hover:opacity-90 focus-visible:ring-offset-2`,
-  accent: `${baseBtn} bg-accent text-accent-foreground hover:opacity-90`,
-  outline: `${baseBtn} border bg-card hover:bg-muted`,
+  primary:
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+  accent:
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-medium text-accent-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  outline:
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border bg-card px-5 font-medium transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 };
-
-export function ActionBtn({
-  variant = "primary",
-  loading = false,
-  icon,
-  disabled,
-  className,
-  children,
-  type = "button",
-  ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: keyof typeof btn;
-  loading?: boolean;
-  icon?: ReactNode | undefined;
-}) {
-  return (
-    <button
-      type={type}
-      disabled={disabled || loading}
-      className={cn(btn[variant], className)}
-      {...props}
-    >
-      {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : icon}
-      {children}
-    </button>
-  );
-}

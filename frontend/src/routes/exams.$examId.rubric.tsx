@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { AlertTriangle, ArrowRight, Check, Loader2, Sparkles, Upload, Wand2 } from "lucide-react";
+import { Sparkles, Check, ArrowRight, Upload, Wand2, Loader2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import {
   api,
@@ -11,17 +11,36 @@ import {
   type RubricMcQuestion,
   type RubricParsedRow,
 } from "@/api";
-import { ActionBtn, btn, PageHeader, Panel, StatusBadge } from "@/components/app/ui";
-import { pageMeta } from "@/lib/utils";
+import { PageHeader, Panel, StatusBadge, btn } from "@/components/app/ui";
 
 export const Route = createFileRoute("/exams/$examId/rubric")({
-  head: () => pageMeta("Rubric setup", "Write grading criteria in plain text and confirm answer keys."),
+  head: () => ({
+    meta: [
+      { title: "Rubric setup · GradeAssist" },
+      {
+        name: "description",
+        content: "Write grading criteria in plain text and confirm answer keys.",
+      },
+      { property: "og:title", content: "Rubric setup · GradeAssist" },
+      {
+        property: "og:description",
+        content: "Write grading criteria in plain text and confirm answer keys.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Rubric,
 });
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
-const mergeKeys = (cur: MultipleChoiceKey[], inc: MultipleChoiceKey[]) =>
-  Array.from(new Map([...cur, ...inc].map((k) => [k.q, k])).values());
+
+/** Merge new keys into the current list, by question. */
+function mergeKeys(current: MultipleChoiceKey[], incoming: MultipleChoiceKey[]) {
+  const map = new Map(current.map((k) => [k.q, k]));
+  for (const k of incoming) map.set(k.q, k);
+  return Array.from(map.values());
+}
 
 function Rubric() {
   const { examId } = Route.useParams();
@@ -40,10 +59,12 @@ function Rubric() {
       setRows(res.parsedRows);
       setMcQuestions(res.mcQuestions);
       setParsedText(raw);
+      // Drop keys for questions that are no longer multiple choice.
       const mcSet = new Set(res.mcQuestions.map((q) => q.q));
       setKeys((k) => k.filter((x) => mcSet.has(x.q)));
     },
-    onError: (err) => toast.error("Couldn't parse the criteria", { description: describeError(err) }),
+    onError: (err) =>
+      toast.error("Couldn't parse the criteria", { description: describeError(err) }),
   });
 
   const uploadKey = useMutation({
@@ -52,18 +73,23 @@ function Rubric() {
       setKeys((k) => mergeKeys(k, res.mcKeys));
       toast.success(`Loaded ${res.mcKeys.length} answer key(s)`);
     },
-    onError: (err) => toast.error("Couldn't read the answer key", { description: describeError(err) }),
+    onError: (err) =>
+      toast.error("Couldn't read the answer key", { description: describeError(err) }),
   });
 
   const suggest = useMutation({
     mutationFn: () => api.suggestAnswerKeys(examId, text),
     onSuccess: (res) => {
+      // Never overwrite a key the professor already confirmed.
       setKeys((k) => {
         const confirmed = new Set(k.filter((x) => x.confirmed).map((x) => x.q));
-        return mergeKeys(k, res.mcKeys.filter((x) => !confirmed.has(x.q)).map((x) => ({ ...x, confirmed: false })));
+        return mergeKeys(
+          k,
+          res.mcKeys.filter((x) => !confirmed.has(x.q)).map((x) => ({ ...x, confirmed: false })),
+        );
       });
       setSuggestions(res.suggestions);
-      if (!res.mcKeys.length) toast("No multiple-choice questions to suggest keys for.");
+      if (res.mcKeys.length === 0) toast("No multiple-choice questions to suggest keys for.");
     },
     onError: (err) => toast.error("Couldn't suggest answers", { description: describeError(err) }),
   });
@@ -74,7 +100,9 @@ function Rubric() {
       return api.startGrading(examId);
     },
     onSuccess: () => {
-      for (const k of [["exams"], ["exam", examId], ["job", examId]]) qc.invalidateQueries({ queryKey: k });
+      qc.invalidateQueries({ queryKey: ["exams"] });
+      qc.invalidateQueries({ queryKey: ["exam", examId] });
+      qc.invalidateQueries({ queryKey: ["job", examId] });
       toast.success("Grading started");
       nav({ to: "/exams/$examId/progress", params: { examId } });
     },
@@ -84,10 +112,14 @@ function Rubric() {
   const keyFor = (q: string) => keys.find((k) => k.q === q);
   const setKey = (q: string, patch: Partial<MultipleChoiceKey>) =>
     setKeys((all) =>
-      all.some((k) => k.q === q) ? all.map((k) => (k.q === q ? { ...k, ...patch } : k)) : [...all, { q, key: "", confirmed: false, ...patch }],
+      all.some((k) => k.q === q)
+        ? all.map((k) => (k.q === q ? { ...k, ...patch } : k))
+        : [...all, { q, key: "", confirmed: false, ...patch }],
     );
 
-  const keyQuestions = Array.from(new Set([...mcQuestions.map((q) => q.q), ...keys.map((k) => k.q)]));
+  const keyQuestions = Array.from(
+    new Set([...mcQuestions.map((q) => q.q), ...keys.map((k) => k.q)]),
+  );
   const unconfirmed = keyQuestions.filter((q) => {
     const k = keyFor(q);
     return !k || !k.key || !k.confirmed;
@@ -97,12 +129,14 @@ function Rubric() {
       ? "Parse the criteria to check them before grading."
       : parsedText !== text
         ? "The criteria changed since the last parse. Parse again."
-        : !rows.length && !mcQuestions.length
+        : rows.length === 0 && mcQuestions.length === 0
           ? "No questions were found in the criteria."
           : unconfirmed.length > 0
             ? `Confirm the answer key for ${unconfirmed.join(", ")} before grading.`
             : null;
+
   const busy = parse.isPending || start.isPending;
+  const showAiWarning = keys.some((k) => !k.confirmed) || suggestions.length > 0;
 
   return (
     <>
@@ -125,16 +159,29 @@ function Rubric() {
             className="w-full rounded-xl border bg-background p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           <p id="r-help" className="mt-2 text-sm text-muted-foreground">
-            One question per line: <code>Q3 (5 pts, Topic): 2 pts for …</code>. Add <code>MCQ</code> after the topic for multiple choice.
+            One question per line: <code>Q3 (5 pts, Topic): 2 pts for …</code>. Add <code>MCQ</code>{" "}
+            after the topic for multiple choice.
           </p>
-          <ActionBtn variant="outline" onClick={() => parse.mutate(text)} disabled={!text.trim() || busy} loading={parse.isPending} className="mt-3" icon={<Wand2 className="h-5 w-5" />}>
+          <button
+            type="button"
+            onClick={() => parse.mutate(text)}
+            disabled={!text.trim() || busy}
+            className={btn.outline + " mt-3 disabled:cursor-not-allowed disabled:opacity-50"}
+          >
+            {parse.isPending ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Wand2 className="h-5 w-5" />
+            )}
             {parse.isPending ? "Parsing…" : "Parse"}
-          </ActionBtn>
+          </button>
         </Panel>
         <Panel>
           <p className="mb-3 font-medium">Parsed preview</p>
           {parsedText === null ? (
-            <p className="text-sm text-muted-foreground">Write the criteria, then press Parse to check how they were understood.</p>
+            <p className="text-sm text-muted-foreground">
+              Write the criteria, then press Parse to check how they were understood.
+            </p>
           ) : (
             <div className="space-y-4">
               {rows.map((r, i) => (
@@ -144,7 +191,9 @@ function Rubric() {
                     <input
                       aria-label={`Topic for ${r.q}`}
                       value={r.topic}
-                      onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, topic: e.target.value } : x)))}
+                      onChange={(e) =>
+                        setRows(rows.map((x, j) => (j === i ? { ...x, topic: e.target.value } : x)))
+                      }
                       className="min-h-9 w-40 min-w-0 rounded-full border bg-secondary px-3 text-sm text-secondary-foreground"
                     />
                   </div>
@@ -169,7 +218,9 @@ function Rubric() {
                   <p className="text-sm">{m.text}</p>
                 </div>
               ))}
-              {!rows.length && !mcQuestions.length && <p className="text-sm text-muted-foreground">No questions found.</p>}
+              {rows.length === 0 && mcQuestions.length === 0 && (
+                <p className="text-sm text-muted-foreground">No questions found.</p>
+              )}
             </div>
           )}
         </Panel>
@@ -177,8 +228,18 @@ function Rubric() {
       <Panel className="mt-4">
         <p className="mb-3 font-medium">Multiple choice answer key</p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <label className={btn.outline + " cursor-pointer" + (uploadKey.isPending ? " pointer-events-none opacity-50" : "")}>
-            {uploadKey.isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Upload className="h-5 w-5" />}
+          <label
+            className={
+              btn.outline +
+              " cursor-pointer" +
+              (uploadKey.isPending ? " pointer-events-none opacity-50" : "")
+            }
+          >
+            {uploadKey.isPending ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Upload className="h-5 w-5" />
+            )}
             Upload answer key
             <input
               type="file"
@@ -192,18 +253,30 @@ function Rubric() {
               }}
             />
           </label>
-          <ActionBtn variant="accent" onClick={() => suggest.mutate()} disabled={!text.trim()} loading={suggest.isPending} icon={<Sparkles className="h-5 w-5" />}>
+          <button
+            type="button"
+            onClick={() => suggest.mutate()}
+            disabled={suggest.isPending || !text.trim()}
+            className={btn.accent + " disabled:cursor-not-allowed disabled:opacity-50"}
+          >
+            {suggest.isPending ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Sparkles className="h-5 w-5" />
+            )}
             {suggest.isPending ? "Suggesting…" : "Suggest answers with AI"}
-          </ActionBtn>
+          </button>
         </div>
-        {(keys.some((k) => !k.confirmed) || suggestions.length > 0) && (
+        {showAiWarning && (
           <div className="mt-4 rounded-xl bg-warning-soft p-3 text-sm font-medium text-warning">
             ⚠ AI-suggested keys must be reviewed and confirmed.
           </div>
         )}
-        {!keyQuestions.length ? (
+        {keyQuestions.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">
-            {parsedText === null ? "Multiple-choice questions appear here after parsing." : "No multiple-choice questions in this rubric."}
+            {parsedText === null
+              ? "Multiple-choice questions appear here after parsing."
+              : "No multiple-choice questions in this rubric."}
           </p>
         ) : (
           <ul className="mt-3 space-y-2">
@@ -212,12 +285,21 @@ function Rubric() {
               const s = suggestions.find((x) => x.q === q);
               const id = `key-${q}`;
               return (
-                <li key={q} className="flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between">
+                <li
+                  key={q}
+                  className="flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between"
+                >
                   <div className="flex items-center gap-3">
                     <label htmlFor={id} className="font-medium">
                       {q}
                     </label>
-                    <select id={id} value={k?.key ?? ""} onChange={(e) => setKey(q, { key: e.target.value, confirmed: false })} className="min-h-11 rounded-xl border bg-background px-3">
+                    <select
+                      id={id}
+                      value={k?.key ?? ""}
+                      // Changing the letter means it has to be confirmed again.
+                      onChange={(e) => setKey(q, { key: e.target.value, confirmed: false })}
+                      className="min-h-11 rounded-xl border bg-background px-3"
+                    >
                       <option value="">—</option>
                       {LETTERS.map((l) => (
                         <option key={l} value={l}>
@@ -234,9 +316,16 @@ function Rubric() {
                   {k?.confirmed ? (
                     <StatusBadge tone="success">Confirmed</StatusBadge>
                   ) : (
-                    <ActionBtn variant="outline" disabled={!k?.key} onClick={() => setKey(q, { confirmed: true })} aria-label={`Confirm key for ${q}`} icon={<Check className="h-4 w-4" />}>
+                    <button
+                      type="button"
+                      disabled={!k?.key}
+                      onClick={() => setKey(q, { confirmed: true })}
+                      aria-label={`Confirm key for ${q}`}
+                      className={btn.outline + " disabled:cursor-not-allowed disabled:opacity-50"}
+                    >
+                      <Check className="h-4 w-4" />
                       Confirm
-                    </ActionBtn>
+                    </button>
                   )}
                 </li>
               );
@@ -245,9 +334,20 @@ function Rubric() {
         )}
       </Panel>
       <div className="mt-6 flex flex-col items-stretch gap-2 sm:items-end">
-        <ActionBtn onClick={() => start.mutate()} disabled={blocker !== null || busy} loading={start.isPending} aria-describedby={blocker ? "start-hint" : undefined} icon={<ArrowRight className="h-5 w-5" />}>
+        <button
+          type="button"
+          onClick={() => start.mutate()}
+          disabled={blocker !== null || busy}
+          aria-describedby={blocker ? "start-hint" : undefined}
+          className={btn.primary + " disabled:cursor-not-allowed disabled:opacity-50"}
+        >
+          {start.isPending ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : (
+            <ArrowRight className="h-5 w-5" />
+          )}
           {start.isPending ? "Starting…" : "Save & start grading"}
-        </ActionBtn>
+        </button>
         {blocker && (
           <p id="start-hint" className="flex items-center gap-2 text-sm text-warning">
             <AlertTriangle className="h-4 w-4 shrink-0" />
@@ -258,4 +358,3 @@ function Rubric() {
     </>
   );
 }
-

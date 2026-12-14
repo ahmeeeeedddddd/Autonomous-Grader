@@ -5,17 +5,44 @@ import { ChevronRight, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { api, describeError, type FlagReason } from "@/api";
 import { useApp } from "@/components/app/app-context";
-import { ActionBtn, EmptyState, ErrorState, ListSkeleton, PageHeader, StatusBadge } from "@/components/app/ui";
-import { pageMeta } from "@/lib/utils";
+import {
+  PageHeader,
+  StatusBadge,
+  ListSkeleton,
+  EmptyState,
+  ErrorState,
+  btn,
+} from "@/components/app/ui";
+
+interface ReviewSearch {
+  examId?: string;
+}
 
 export const Route = createFileRoute("/review/")({
-  validateSearch: (search: Record<string, unknown>): { examId?: string } =>
+  validateSearch: (search: Record<string, unknown>): ReviewSearch =>
     typeof search["examId"] === "string" && search["examId"] ? { examId: search["examId"] } : {},
-  head: () => pageMeta("Review queue", "Answers flagged for your review, sorted by priority."),
+  head: () => ({
+    meta: [
+      { title: "Review queue · GradeAssist" },
+      { name: "description", content: "Answers flagged for your review, sorted by priority." },
+      { property: "og:title", content: "Review queue · GradeAssist" },
+      {
+        property: "og:description",
+        content: "Answers flagged for your review, sorted by priority.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Review,
 });
 
-const REASONS: FlagReason[] = ["Unclear handwriting", "Ambiguous mark", "Grade depends on unclear word", "Possible instruction in answer"];
+const REASONS: FlagReason[] = [
+  "Unclear handwriting",
+  "Ambiguous mark",
+  "Grade depends on unclear word",
+  "Possible instruction in answer",
+];
 
 function Review() {
   const { examId } = Route.useSearch();
@@ -26,11 +53,23 @@ function Review() {
   const [suggesting, setSuggesting] = useState(false);
 
   const exams = useQuery({ queryKey: ["exams"], queryFn: () => api.listExams() });
+  // Unfiltered list: feeds the question dropdown so it doesn't collapse once a filter is set.
   const base = { ...(examId ? { examId } : {}) };
   const all = useQuery({ queryKey: ["queue", base], queryFn: () => api.listReviewQueue(base) });
-  const filters = { ...base, ...(reason !== "all" ? { reason } : {}), ...(question !== "all" ? { question } : {}) };
-  const q = useQuery({ queryKey: ["queue", filters], queryFn: () => api.listReviewQueue(filters) });
-  const students = useQuery({ queryKey: ["students", examId ?? "all"], queryFn: () => api.listStudents(examId), enabled: !anonymous });
+  const filters = {
+    ...base,
+    ...(reason !== "all" ? { reason } : {}),
+    ...(question !== "all" ? { question } : {}),
+  };
+  const q = useQuery({
+    queryKey: ["queue", filters],
+    queryFn: () => api.listReviewQueue(filters),
+  });
+  const students = useQuery({
+    queryKey: ["students", examId ?? "all"],
+    queryFn: () => api.listStudents(examId),
+    enabled: !anonymous,
+  });
 
   const items = q.data ?? [];
   const questions = [...new Set((all.data ?? []).map((a) => a.question))].sort();
@@ -49,16 +88,23 @@ function Review() {
     }
   };
 
-  const sel = "min-h-11 rounded-xl border bg-card px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const sel =
+    "min-h-11 rounded-xl border bg-card px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (
     <>
       <PageHeader
         title="Review queue"
         subtitle="You stay in control — check anything the system is unsure about."
         action={
-          <ActionBtn variant="accent" onClick={gradeNext} loading={suggesting} icon={<Sparkles className="h-5 w-5" />}>
+          <button
+            type="button"
+            onClick={gradeNext}
+            disabled={suggesting}
+            className={btn.accent + " disabled:opacity-50"}
+          >
+            <Sparkles className="h-5 w-5" />
             Grade next suggested
-          </ActionBtn>
+          </button>
         }
       />
       <div className="mb-4 flex flex-wrap gap-3">
@@ -78,13 +124,23 @@ function Review() {
             </option>
           ))}
         </select>
-        <select aria-label="Filter by reason" value={reason} onChange={(e) => setReason(e.target.value)} className={sel + " max-w-full"}>
+        <select
+          aria-label="Filter by reason"
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+          className={sel + " max-w-full"}
+        >
           <option value="all">All reasons</option>
           {REASONS.map((r) => (
             <option key={r}>{r}</option>
           ))}
         </select>
-        <select aria-label="Filter by question" value={question} onChange={(e) => setQuestion(e.target.value)} className={sel}>
+        <select
+          aria-label="Filter by question"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          className={sel}
+        >
           <option value="all">All questions</option>
           {questions.map((x) => (
             <option key={x}>{x}</option>
@@ -95,10 +151,14 @@ function Review() {
         <ListSkeleton rows={4} />
       ) : q.isError ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
-      ) : !items.length ? (
+      ) : items.length === 0 ? (
         <EmptyState
           title="All caught up"
-          text={reason !== "all" || question !== "all" ? "No answers match these filters." : "No flagged answers are waiting for review."}
+          text={
+            reason !== "all" || question !== "all"
+              ? "No answers match these filters."
+              : "No flagged answers are waiting for review."
+          }
         />
       ) : (
         <div className="grid grid-cols-1 gap-3">
@@ -133,4 +193,3 @@ function Review() {
     </>
   );
 }
-

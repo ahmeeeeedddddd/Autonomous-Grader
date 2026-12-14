@@ -4,41 +4,93 @@ import { useEffect, useRef } from "react";
 import { XCircle } from "lucide-react";
 import { api, type GradingJob } from "@/api";
 import { useApp } from "@/components/app/app-context";
-import { btn, EmptyState, ErrorState, ListSkeleton, PageHeader, Panel, Skeleton, StatusBadge } from "@/components/app/ui";
-import { pageMeta } from "@/lib/utils";
+import {
+  PageHeader,
+  Panel,
+  StatusBadge,
+  ListSkeleton,
+  EmptyState,
+  ErrorState,
+  Skeleton,
+  btn,
+} from "@/components/app/ui";
 
 export const Route = createFileRoute("/exams/$examId/progress")({
-  head: () => pageMeta("Grading progress", "Track grading progress for each student."),
+  head: () => ({
+    meta: [
+      { title: "Grading progress · GradeAssist" },
+      { name: "description", content: "Track grading progress for each student." },
+      { property: "og:title", content: "Grading progress · GradeAssist" },
+      { property: "og:description", content: "Track grading progress for each student." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Progress,
 });
 
-const tone = { graded: ["success", "Graded"], grading: ["info", "Grading"], queued: ["neutral", "Queued"], review: ["warning", "Needs review"] } as const;
-const jobTone = { queued: ["neutral", "Queued"], running: ["info", "Grading"], done: ["success", "Done"], failed: ["danger", "Failed"] } as const;
-const isActive = (job: GradingJob | null | undefined) => job?.status === "queued" || job?.status === "running";
+const tone = {
+  graded: ["success", "Graded"],
+  grading: ["info", "Grading"],
+  queued: ["neutral", "Queued"],
+  review: ["warning", "Needs review"],
+} as const;
+
+const jobTone = {
+  queued: ["neutral", "Queued"],
+  running: ["info", "Grading"],
+  done: ["success", "Done"],
+  failed: ["danger", "Failed"],
+} as const;
+
+const POLL_MS = 2000;
+const isActive = (job: GradingJob | null | undefined) =>
+  job?.status === "queued" || job?.status === "running";
 
 function Progress() {
   const { examId } = Route.useParams();
   const { anonymous, setAnonymous } = useApp();
   const qc = useQueryClient();
   const exam = useQuery({ queryKey: ["exam", examId], queryFn: () => api.getExam(examId) });
-  const job = useQuery({ queryKey: ["job", examId], queryFn: () => api.getLatestJob(examId), refetchInterval: (q) => (isActive(q.state.data) ? 2000 : false) });
-  const st = useQuery({ queryKey: ["students", examId], queryFn: () => api.listStudents(examId), refetchInterval: isActive(job.data) ? 2000 : false });
+  const job = useQuery({
+    queryKey: ["job", examId],
+    queryFn: () => api.getLatestJob(examId),
+    refetchInterval: (q) => (isActive(q.state.data) ? POLL_MS : false),
+  });
+  const running = isActive(job.data);
+  const st = useQuery({
+    queryKey: ["students", examId],
+    queryFn: () => api.listStudents(examId),
+    refetchInterval: running ? POLL_MS : false,
+  });
 
+  // When the job finishes, refresh everything that depends on its results once.
   const lastStatus = useRef<string | undefined>(undefined);
   useEffect(() => {
     const status = job.data?.status;
     if (lastStatus.current && lastStatus.current !== status && !isActive(job.data)) {
-      for (const k of [["exam", examId], ["exams"], ["students", examId], ["queue"]]) qc.invalidateQueries({ queryKey: k });
+      qc.invalidateQueries({ queryKey: ["exam", examId] });
+      qc.invalidateQueries({ queryKey: ["exams"] });
+      qc.invalidateQueries({ queryKey: ["students", examId] });
+      qc.invalidateQueries({ queryKey: ["queue"] });
     }
     lastStatus.current = status;
   }, [job.data, examId, qc]);
 
   const pct = Math.max(0, Math.min(100, Math.round(job.data?.progress ?? 0)));
+  const possibleFallback = exam.data?.maxScore;
+
   return (
     <>
       <PageHeader
         title="Grading progress"
-        subtitle={exam.data ? [exam.data.course, exam.data.title].filter(Boolean).join(" · ") : exam.isError ? "Exam unavailable" : "Loading…"}
+        subtitle={
+          exam.data
+            ? [exam.data.course, exam.data.title].filter(Boolean).join(" · ")
+            : exam.isError
+              ? "Exam unavailable"
+              : "Loading…"
+        }
         action={
           <Link to="/review" search={{ examId }} className={btn.primary}>
             Open review queue
@@ -66,13 +118,32 @@ function Progress() {
           <>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="flex items-center gap-2">
-                <StatusBadge tone={jobTone[job.data.status][0]}>{jobTone[job.data.status][1]}</StatusBadge>
-                <span aria-live="polite">{job.data.status === "done" ? "All pages graded." : (job.data.currentStep ?? "Waiting to start…")}</span>
+                <StatusBadge tone={jobTone[job.data.status][0]}>
+                  {jobTone[job.data.status][1]}
+                </StatusBadge>
+                <span aria-live="polite">
+                  {job.data.status === "done"
+                    ? "All pages graded."
+                    : (job.data.currentStep ?? "Waiting to start…")}
+                </span>
               </span>
               <span className="font-medium">{pct}%</span>
             </div>
-            <div className="h-3 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Grading progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-              <div className={"h-full rounded-full transition-all " + (job.data.status === "failed" ? "bg-destructive" : "bg-primary")} style={{ width: `${pct}%` }} />
+            <div
+              className="h-3 overflow-hidden rounded-full bg-muted"
+              role="progressbar"
+              aria-label="Grading progress"
+              aria-valuenow={pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div
+                className={
+                  "h-full rounded-full transition-all " +
+                  (job.data.status === "failed" ? "bg-destructive" : "bg-primary")
+                }
+                style={{ width: `${pct}%` }}
+              />
             </div>
             {job.data.status === "failed" && (
               <p role="alert" className="mt-3 flex items-start gap-2 text-sm text-destructive">
@@ -85,9 +156,16 @@ function Progress() {
         <label className="mt-4 flex min-h-11 cursor-pointer items-center justify-between gap-3">
           <span>
             <span className="font-medium">Anonymous grading</span>
-            <span className="block text-sm text-muted-foreground">Hide student names while grading</span>
+            <span className="block text-sm text-muted-foreground">
+              Hide student names while grading
+            </span>
           </span>
-          <input type="checkbox" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} className="h-6 w-6 accent-primary" />
+          <input
+            type="checkbox"
+            checked={anonymous}
+            onChange={(e) => setAnonymous(e.target.checked)}
+            className="h-6 w-6 accent-primary"
+          />
         </label>
       </Panel>
       {st.isLoading ? (
@@ -100,7 +178,7 @@ function Progress() {
         <div className="grid gap-3 sm:grid-cols-2">
           {st.data.map((s) => {
             const [t, l] = tone[s.status] ?? tone.queued;
-            const possible = s.possible ?? exam.data?.maxScore;
+            const possible = s.possible ?? possibleFallback;
             return (
               <Panel key={s.id} className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
@@ -118,4 +196,3 @@ function Progress() {
     </>
   );
 }
-

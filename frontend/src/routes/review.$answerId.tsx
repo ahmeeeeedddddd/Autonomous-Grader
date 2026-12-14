@@ -1,20 +1,54 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Info, Pencil, Scale, ShieldAlert, Sparkles } from "lucide-react";
+import {
+  ShieldAlert,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Pencil,
+  Info,
+  Sparkles,
+  Scale,
+  Loader2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { api, apiUrl, describeError, type AnswerDetail } from "@/api";
 import { useApp } from "@/components/app/app-context";
-import { ActionBtn, btn, Confidence, EmptyState, ErrorState, PageHeader, Panel, Skeleton, StatusBadge } from "@/components/app/ui";
-import { pageMeta } from "@/lib/utils";
+import {
+  PageHeader,
+  Panel,
+  Confidence,
+  Skeleton,
+  EmptyState,
+  ErrorState,
+  StatusBadge,
+  btn,
+} from "@/components/app/ui";
 
 export const Route = createFileRoute("/review/$answerId")({
-  head: () => pageMeta("Answer detail", "Review evidence, criteria and confidence for a flagged answer."),
+  head: () => ({
+    meta: [
+      { title: "Answer detail · GradeAssist" },
+      {
+        name: "description",
+        content: "Review evidence, criteria and confidence for a flagged answer.",
+      },
+      { property: "og:title", content: "Answer detail · GradeAssist" },
+      {
+        property: "og:description",
+        content: "Review evidence, criteria and confidence for a flagged answer.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Detail,
 });
 
 function Detail() {
   const { answerId } = Route.useParams();
+  // Keyed so per-answer state (edited scores, comment) never leaks into the next answer.
   return <AnswerScreen key={answerId} answerId={answerId} />;
 }
 
@@ -25,8 +59,16 @@ function AnswerScreen({ answerId }: { answerId: string }) {
   const q = useQuery({ queryKey: ["answer", answerId], queryFn: () => api.getAnswer(answerId) });
   const examId = q.data?.examId;
   const queueFilters = { ...(examId ? { examId } : {}) };
-  const queue = useQuery({ queryKey: ["queue", queueFilters], queryFn: () => api.listReviewQueue(queueFilters), enabled: Boolean(examId) });
-  const students = useQuery({ queryKey: ["students", examId ?? "all"], queryFn: () => api.listStudents(examId), enabled: Boolean(examId) && !anonymous });
+  const queue = useQuery({
+    queryKey: ["queue", queueFilters],
+    queryFn: () => api.listReviewQueue(queueFilters),
+    enabled: Boolean(examId),
+  });
+  const students = useQuery({
+    queryKey: ["students", examId ?? "all"],
+    queryFn: () => api.listStudents(examId),
+    enabled: Boolean(examId) && !anonymous,
+  });
 
   const [tab, setTab] = useState<"image" | "details">("image");
   const [active, setActive] = useState<string | null>(null);
@@ -54,16 +96,30 @@ function AnswerScreen({ answerId }: { answerId: string }) {
       const values: Record<string, number> = {};
       for (const c of a.criteria) {
         const v = kind === "accept" ? c.earned : (scores[c.id] ?? c.earned);
-        if (!Number.isFinite(v) || v < 0 || v > c.possible) throw new Error(`"${c.label}" must be between 0 and ${c.possible}.`);
+        if (!Number.isFinite(v) || v < 0 || v > c.possible) {
+          throw new Error(`"${c.label}" must be between 0 and ${c.possible}.`);
+        }
         values[c.id] = v;
       }
+      // Work out where to go before saving: the saved answer leaves the queue.
       const nextId = next;
-      await api.updateAnswerGrade({ answerId: a.id, scores: values, ...(comment.trim() ? { comment: comment.trim() } : {}) });
+      await api.updateAnswerGrade({
+        answerId: a.id,
+        scores: values,
+        ...(comment.trim() ? { comment: comment.trim() } : {}),
+      });
       return { kind, nextId };
     },
     onSuccess: ({ kind, nextId }) => {
-      toast.success(kind === "accept" ? "Grade accepted" : "Override saved — this helps the system learn your grading style.");
-      for (const k of [["queue"], ["answer", answerId], ["exams"], ["corrections"]]) qc.invalidateQueries({ queryKey: k });
+      toast.success(
+        kind === "accept"
+          ? "Grade accepted"
+          : "Override saved — this helps the system learn your grading style.",
+      );
+      qc.invalidateQueries({ queryKey: ["queue"] });
+      qc.invalidateQueries({ queryKey: ["answer", answerId] });
+      qc.invalidateQueries({ queryKey: ["exams"] });
+      qc.invalidateQueries({ queryKey: ["corrections"] });
       goNext(nextId);
     },
     onError: (err) => toast.error("Couldn't save the grade", { description: describeError(err) }),
@@ -76,10 +132,13 @@ function AnswerScreen({ answerId }: { answerId: string }) {
         toast(res.reason);
         nav({ to: "/review/$answerId", params: { answerId: res.answerId } });
       } else {
-        toast(res.answerId ? "This is the suggested answer." : res.reason || "Nothing left to review");
+        toast(
+          res.answerId ? "This is the suggested answer." : res.reason || "Nothing left to review",
+        );
       }
     },
-    onError: (err) => toast.error("Couldn't pick the next answer", { description: describeError(err) }),
+    onError: (err) =>
+      toast.error("Couldn't pick the next answer", { description: describeError(err) }),
   });
 
   const appeal = useMutation({
@@ -90,10 +149,14 @@ function AnswerScreen({ answerId }: { answerId: string }) {
       setAppealOpen(false);
       setAppealReason("");
       toast.success("Appeal created", {
-        action: { label: "Open", onClick: () => nav({ to: "/appeals/$appealId", params: { appealId: created.id } }) },
+        action: {
+          label: "Open",
+          onClick: () => nav({ to: "/appeals/$appealId", params: { appealId: created.id } }),
+        },
       });
     },
-    onError: (err) => toast.error("Couldn't create the appeal", { description: describeError(err) }),
+    onError: (err) =>
+      toast.error("Couldn't create the appeal", { description: describeError(err) }),
   });
 
   useEffect(() => {
@@ -102,14 +165,16 @@ function AnswerScreen({ answerId }: { answerId: string }) {
       if (!q.data || save.isPending) return;
       if (e.key === "a" || e.key === "A") save.mutate("accept");
       if (e.key === "o" || e.key === "O") save.mutate("override");
-      if (e.key === "ArrowRight" && next) nav({ to: "/review/$answerId", params: { answerId: next } });
-      if (e.key === "ArrowLeft" && prev) nav({ to: "/review/$answerId", params: { answerId: prev } });
+      if (e.key === "ArrowRight" && next)
+        nav({ to: "/review/$answerId", params: { answerId: next } });
+      if (e.key === "ArrowLeft" && prev)
+        nav({ to: "/review/$answerId", params: { answerId: prev } });
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   });
 
-  if (q.isLoading) {
+  if (q.isLoading)
     return (
       <div className="grid gap-4 lg:grid-cols-2" aria-busy="true">
         <Skeleton className="h-96" />
@@ -120,10 +185,9 @@ function AnswerScreen({ answerId }: { answerId: string }) {
         </div>
       </div>
     );
-  }
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const a = q.data;
-  if (!a) {
+  if (!a)
     return (
       <EmptyState
         title="Answer not found"
@@ -135,17 +199,22 @@ function AnswerScreen({ answerId }: { answerId: string }) {
         }
       />
     );
-  }
 
   const studentName = students.data?.find((s) => s.id === a.studentId)?.name;
   const who = (!anonymous && studentName) || a.studentCode || "Student";
-  const total = a.criteria.reduce((t, c) => t + (scores[c.id] ?? c.earned), 0);
-  const max = a.criteria.reduce((t, c) => t + c.possible, 0);
+  const total = a.criteria.reduce((t, c) => t + (scores[c.id] ?? c.earned), 0),
+    max = a.criteria.reduce((t, c) => t + c.possible, 0);
   const src = apiUrl(a.pageImageUrl);
 
   const image = (
     <Panel className="p-3">
-      <AnswerEvidence answer={a} src={imageFailed ? null : src} active={active} onSelect={setActive} onImageError={() => setImageFailed(true)} />
+      <AnswerEvidence
+        answer={a}
+        src={imageFailed ? null : src}
+        active={active}
+        onSelect={setActive}
+        onImageError={() => setImageFailed(true)}
+      />
       <p className="mt-2 text-sm text-muted-foreground">
         {active
           ? `Linked to: ${a.criteria.find((c) => c.id === active)?.label ?? "criterion"}`
@@ -159,7 +228,6 @@ function AnswerScreen({ answerId }: { answerId: string }) {
       )}
     </Panel>
   );
-
   const details = (
     <div className="space-y-4">
       {a.injection && (
@@ -169,7 +237,9 @@ function AnswerScreen({ answerId }: { answerId: string }) {
             Possible instruction in answer
           </p>
           <p className="mt-1 text-sm">The system ignored this text when grading:</p>
-          <blockquote className="mt-2 rounded-lg bg-card p-3 text-sm italic">"{a.injection}"</blockquote>
+          <blockquote className="mt-2 rounded-lg bg-card p-3 text-sm italic">
+            "{a.injection}"
+          </blockquote>
         </div>
       )}
       {a.criteria.map((c) => (
@@ -232,21 +302,47 @@ function AnswerScreen({ answerId }: { answerId: string }) {
           placeholder="Optional feedback for the student"
         />
         <div className="mt-3 grid grid-cols-2 gap-3">
-          <ActionBtn onClick={() => save.mutate("accept")} disabled={save.isPending} loading={save.isPending && save.variables === "accept"} icon={<Check className="h-5 w-5" />}>
+          <button
+            type="button"
+            onClick={() => save.mutate("accept")}
+            disabled={save.isPending}
+            className={btn.primary + " disabled:opacity-50"}
+          >
+            {save.isPending && save.variables === "accept" ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Check className="h-5 w-5" />
+            )}
             Accept <kbd className="hidden text-xs opacity-70 md:inline">A</kbd>
-          </ActionBtn>
-          <ActionBtn variant="outline" onClick={() => save.mutate("override")} disabled={save.isPending} loading={save.isPending && save.variables === "override"} icon={<Pencil className="h-5 w-5" />}>
+          </button>
+          <button
+            type="button"
+            onClick={() => save.mutate("override")}
+            disabled={save.isPending}
+            className={btn.outline + " disabled:opacity-50"}
+          >
+            {save.isPending && save.variables === "override" ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Pencil className="h-5 w-5" />
+            )}
             Override <kbd className="hidden text-xs opacity-70 md:inline">O</kbd>
-          </ActionBtn>
+          </button>
         </div>
         <p className="mt-3 flex gap-2 text-sm text-muted-foreground">
           <Info className="h-4 w-4 shrink-0" />
           Overrides help the system learn your grading style.
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <ActionBtn variant="outline" onClick={() => suggestNext.mutate()} loading={suggestNext.isPending} icon={<Sparkles className="h-5 w-5" />}>
+          <button
+            type="button"
+            onClick={() => suggestNext.mutate()}
+            disabled={suggestNext.isPending}
+            className={btn.outline + " disabled:opacity-50"}
+          >
+            <Sparkles className="h-5 w-5" />
             Grade next suggested
-          </ActionBtn>
+          </button>
           <button
             type="button"
             onClick={() => setAppealOpen((v) => !v)}
@@ -279,9 +375,14 @@ function AnswerScreen({ answerId }: { answerId: string }) {
               className="w-full rounded-xl border bg-background p-3"
               placeholder="e.g. The student wrote 'osmosis' clearly."
             />
-            <ActionBtn type="submit" disabled={!appealReason.trim()} loading={appeal.isPending} className="mt-2 w-full sm:w-auto">
+            <button
+              type="submit"
+              disabled={!appealReason.trim() || appeal.isPending}
+              className={btn.primary + " mt-2 w-full disabled:opacity-50 sm:w-auto"}
+            >
+              {appeal.isPending && <Loader2 className="h-5 w-5 animate-spin" />}
               Submit appeal
-            </ActionBtn>
+            </button>
           </form>
         )}
       </Panel>
@@ -330,7 +431,10 @@ function AnswerScreen({ answerId }: { answerId: string }) {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={"min-h-11 rounded-lg capitalize " + (tab === t ? "bg-card font-medium shadow-card" : "")}
+            className={
+              "min-h-11 rounded-lg capitalize " +
+              (tab === t ? "bg-card font-medium shadow-card" : "")
+            }
           >
             {t}
           </button>
@@ -341,12 +445,18 @@ function AnswerScreen({ answerId }: { answerId: string }) {
         <div className={tab === "details" ? "" : "hidden lg:block"}>{details}</div>
       </div>
       <p className="mt-6 hidden text-sm text-muted-foreground md:block">
-        Shortcuts: <kbd>A</kbd> accept · <kbd>O</kbd> override · <kbd>←</kbd>/<kbd>→</kbd> previous/next
+        Shortcuts: <kbd>A</kbd> accept · <kbd>O</kbd> override · <kbd>←</kbd>/<kbd>→</kbd>{" "}
+        previous/next
       </p>
     </>
   );
 }
 
+/**
+ * The masked page image with evidence boxes on top. Boxes are percentages of the image, so the
+ * wrapper takes the image's own size (no fixed aspect ratio, no object-fit) to keep them aligned.
+ * Without an image (mock mode) the transcript is shown on a paper-like card instead.
+ */
 function AnswerEvidence({
   answer,
   src,
@@ -370,28 +480,35 @@ function AnswerEvidence({
       title={b.text}
       className={
         "absolute rounded-md border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
-        (b.kind === "earned" ? "border-success bg-success-soft/40" : "border-destructive bg-danger-soft/40") +
+        (b.kind === "earned"
+          ? "border-success bg-success-soft/40"
+          : "border-destructive bg-danger-soft/40") +
         (active === b.criterionId ? " ring-2 ring-primary" : "")
       }
       style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }}
     />
   ));
-  return src ? (
-    <div className="relative overflow-hidden rounded-xl border bg-background">
-      <img
-        src={src}
-        alt={`Answer page for ${answer.question} (student name hidden)`}
-        className="block h-auto w-full select-none"
-        draggable={false}
-        onError={onImageError}
-      />
-      {boxes}
-    </div>
-  ) : (
+
+  if (src) {
+    return (
+      <div className="relative overflow-hidden rounded-xl border bg-background">
+        <img
+          src={src}
+          alt={`Answer page for ${answer.question} (student name hidden)`}
+          className="block h-auto w-full select-none"
+          draggable={false}
+          onError={onImageError}
+        />
+        {boxes}
+      </div>
+    );
+  }
+  return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-xl border bg-background">
-      <div className="absolute inset-0 p-6 font-serif text-lg italic leading-[2.6rem] text-muted-foreground">{answer.transcript}</div>
+      <div className="absolute inset-0 p-6 font-serif text-lg italic leading-[2.6rem] text-muted-foreground">
+        {answer.transcript}
+      </div>
       {boxes}
     </div>
   );
 }
-

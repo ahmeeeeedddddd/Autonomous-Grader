@@ -1,15 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
-import { RefreshCw, ShieldCheck } from "lucide-react";
+import { ShieldCheck, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { api, describeError, type AppSettings, type OllamaStatus } from "@/api";
 import { useApp } from "@/components/app/app-context";
-import { ErrorState, PageHeader, Panel, Skeleton, StatusBadge } from "@/components/app/ui";
-import { pageMeta } from "@/lib/utils";
+import { PageHeader, Panel, StatusBadge, Skeleton, ErrorState } from "@/components/app/ui";
 
 export const Route = createFileRoute("/settings")({
-  head: () => pageMeta("Settings", "Local model, privacy and display settings."),
+  head: () => ({
+    meta: [
+      { title: "Settings · GradeAssist" },
+      { name: "description", content: "Local model, privacy and display settings." },
+      { property: "og:title", content: "Settings · GradeAssist" },
+      { property: "og:description", content: "Local model, privacy and display settings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: SettingsPage,
 });
 
@@ -26,8 +34,13 @@ function SettingsPage() {
   const { dark, setDark, anonymous, setAnonymous } = useApp();
   const models = useQuery({ queryKey: ["models"], queryFn: () => api.listModels() });
   const settings = useQuery({ queryKey: ["settings"], queryFn: () => api.getSettings() });
-  const status = useQuery({ queryKey: ["ollama-status"], queryFn: () => api.ollamaStatus(), refetchInterval: 30_000 });
+  const status = useQuery({
+    queryKey: ["ollama-status"],
+    queryFn: () => api.ollamaStatus(),
+    refetchInterval: 30_000,
+  });
 
+  // Take the server's anonymous-grading preference once it loads.
   const synced = useRef(false);
   useEffect(() => {
     if (settings.data && !synced.current) {
@@ -49,7 +62,8 @@ function SettingsPage() {
     },
   });
 
-  const current = update.isPending && update.variables?.model ? update.variables.model : settings.data?.model;
+  const current =
+    update.isPending && update.variables?.model ? update.variables.model : settings.data?.model;
   const options = [...(models.data ?? [])];
   if (current && !options.includes(current)) options.unshift(current);
   const s = status.data;
@@ -85,11 +99,11 @@ function SettingsPage() {
               <select
                 id="model"
                 value={current ?? ""}
-                disabled={update.isPending || !options.length}
+                disabled={update.isPending || options.length === 0}
                 onChange={(e) => update.mutate({ model: e.target.value })}
                 className="min-h-11 w-full rounded-xl border bg-background px-3"
               >
-                {!options.length && <option value="">No models installed</option>}
+                {options.length === 0 && <option value="">No models installed</option>}
                 {options.map((m) => (
                   <option key={m} value={m}>
                     {m}
@@ -108,13 +122,20 @@ function SettingsPage() {
               {s.error ? ` ${s.error}` : ""}
             </p>
           )}
-          {s?.connected && s.version && <p className="mt-2 text-xs text-muted-foreground">Ollama {s.version}</p>}
+          {s?.connected && s.version && (
+            <p className="mt-2 text-xs text-muted-foreground">Ollama {s.version}</p>
+          )}
         </Panel>
         <Panel>
           <p className="mb-3 font-medium">Preferences</p>
           <label className="flex min-h-11 items-center justify-between">
             <span>Dark mode</span>
-            <input type="checkbox" checked={dark} onChange={(e) => setDark(e.target.checked)} className="h-6 w-6 accent-primary" />
+            <input
+              type="checkbox"
+              checked={dark}
+              onChange={(e) => setDark(e.target.checked)}
+              className="h-6 w-6 accent-primary"
+            />
           </label>
           <label className="flex min-h-11 items-center justify-between">
             <span>Anonymous grading</span>
@@ -135,11 +156,11 @@ function SettingsPage() {
             Data privacy
           </p>
           <p className="mt-1 text-muted-foreground">
-            All processing happens locally on your machine. Exam images and student data never leave your device.
+            All processing happens locally on your machine. Exam images and student data never leave
+            your device.
           </p>
         </Panel>
       </div>
     </>
   );
 }
-
