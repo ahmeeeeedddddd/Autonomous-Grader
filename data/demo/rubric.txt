@@ -1,0 +1,12 @@
+Q1 (2 pts, Organelles, MCQ): Which organelle produces ATP? (A) Golgi (B) Mitochondria (C) Lysosome (D) Nucleus
+Q2 (2 pts, Cell membrane, MCQ): Which structure regulates what enters and leaves the cell? (A) Cytoplasm (B) Plasma membrane (C) Ribosome (D) Vacuole
+Q3 (5 pts, Osmosis, Written): Explain how water moves across the cell membrane in a hypertonic solution.
+- 2 pts: Names the correct process (osmosis)
+- 2 pts: Direction of water movement (water moves out of the cell)
+- 1 pt: Consequence for the cell (shrinks / plasmolysis)
+Q4 (3 pts, Cell wall, Written): What is the function of the cell wall?
+- 1 pt: Structural support / protection
+- 2 pts: Prevents the cell from bursting / lysis
+Q5 (4 pts, Protein synthesis, Written): Describe the role of ribosomes in protein synthesis.
+- 2 pts: Reads the mRNA template
+- 2 pts: Links amino acids / coordinates tRNA into a polypeptide chain

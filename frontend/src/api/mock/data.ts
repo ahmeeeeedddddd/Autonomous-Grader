@@ -11,6 +11,8 @@ export const mockExams: Exam[] = [
     graded: 5,
     needsReview: 4,
     appeals: 1,
+    maxScore: 45,
+    latestJobId: "job-bio-101-mid",
   },
   {
     id: "chem-210-q3",
@@ -22,6 +24,8 @@ export const mockExams: Exam[] = [
     graded: 19,
     needsReview: 0,
     appeals: 0,
+    maxScore: 30,
+    latestJobId: "job-chem-210-q3",
   },
   {
     id: "bio-101-q2",
@@ -33,15 +37,31 @@ export const mockExams: Exam[] = [
     graded: 41,
     needsReview: 0,
     appeals: 0,
+    maxScore: 20,
+    latestJobId: "job-bio-101-q2",
   },
 ];
 
 export const mockStudents: Student[] = [
-  { id: "s1", code: "Student 014", name: "Maya Thompson", status: "review", score: 31 },
-  { id: "s2", code: "Student 027", name: "Daniel Okafor", status: "graded", score: 38 },
-  { id: "s3", code: "Student 033", name: "Lina Haddad", status: "review", score: 27 },
-  { id: "s4", code: "Student 041", name: "Jonas Weber", status: "review", score: 22 },
-  { id: "s5", code: "Student 052", name: "Priya Raman", status: "graded", score: 35 },
+  {
+    id: "s1",
+    code: "Student 014",
+    name: "Maya Thompson",
+    status: "review",
+    score: 31,
+    possible: 45,
+  },
+  {
+    id: "s2",
+    code: "Student 027",
+    name: "Daniel Okafor",
+    status: "graded",
+    score: 38,
+    possible: 45,
+  },
+  { id: "s3", code: "Student 033", name: "Lina Haddad", status: "review", score: 27, possible: 45 },
+  { id: "s4", code: "Student 041", name: "Jonas Weber", status: "review", score: 22, possible: 45 },
+  { id: "s5", code: "Student 052", name: "Priya Raman", status: "graded", score: 35, possible: 45 },
 ];
 
 export const mockAnswers: AnswerDetail[] = [
@@ -49,6 +69,9 @@ export const mockAnswers: AnswerDetail[] = [
     id: "a1",
     examId: "bio-101-mid",
     studentId: "s1",
+    studentCode: "Student 014",
+    reviewed: false,
+    pageImageUrl: null,
     question: "Q3",
     type: "written",
     questionText:
@@ -118,6 +141,9 @@ export const mockAnswers: AnswerDetail[] = [
     id: "a2",
     examId: "bio-101-mid",
     studentId: "s4",
+    studentCode: "Student 041",
+    reviewed: false,
+    pageImageUrl: null,
     question: "Q5",
     type: "written",
     questionText: "Describe the role of ribosomes in protein synthesis. (4 pts)",
@@ -162,6 +188,9 @@ export const mockAnswers: AnswerDetail[] = [
     id: "a3",
     examId: "bio-101-mid",
     studentId: "s3",
+    studentCode: "Student 033",
+    reviewed: false,
+    pageImageUrl: null,
     question: "Q1",
     type: "mc",
     questionText:
@@ -206,6 +235,9 @@ export const mockAnswers: AnswerDetail[] = [
     id: "a4",
     examId: "bio-101-mid",
     studentId: "s1",
+    studentCode: "Student 014",
+    reviewed: false,
+    pageImageUrl: null,
     question: "Q4",
     type: "written",
     questionText: "What is the function of the cell wall? (3 pts)",
@@ -289,11 +321,17 @@ export const mockAnalytics: ClassAnalytics = {
     "The class is strong on structural topics (cell wall, membranes) but struggles with transport processes and translation. Consider revisiting osmosis vs. diffusion with a worked example.",
 };
 
-export const mockModels: string[] = [
-  "llama-3.1-8b-instruct (local)",
-  "qwen2.5-vl-7b (local)",
-  "mistral-nemo-12b (local)",
-];
+/** Raw Ollama model names, as `GET /settings/models` returns them. */
+export const mockModels: string[] = ["qwen2.5:3b", "llama3.1:8b", "qwen2.5vl:7b"];
+
+/** Default plain-text rubric shown on the rubric screen in mock mode. */
+export const mockDefaultRubricText = [
+  "Q1 (2 pts, Organelles, MCQ): Which organelle produces ATP? (A) Golgi (B) Mitochondria (C) Lysosome (D) Nucleus",
+  "Q2 (2 pts, Cell membrane, MCQ): Where does glycolysis take place? (A) Cytoplasm (B) Mitochondria (C) Nucleus (D) Ribosome",
+  "Q3 (5 pts, Osmosis): 2 pts for naming osmosis, 2 pts for direction of water, 1 pt for consequence.",
+  "Q4 (3 pts, Cell wall): 1 pt structural support, 2 pts prevents bursting.",
+  "Q5 (4 pts, Protein synthesis): 2 pts reads mRNA, 2 pts tRNA / amino acids.",
+].join("\n");
 
 // Re-export names for compatibility
 export {

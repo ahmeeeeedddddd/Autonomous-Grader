@@ -1,0 +1,808 @@
+{
+  "sheet_id": "demo_02",
+  "exam_id": "bio-101-mid",
+  "student_ref": "student_002",
+  "image_path": "data/demo/images/demo_02_p1.png",
+  "width": 1240,
+  "height": 1754,
+  "questions": [
+    {
+      "question_id": "Q1",
+      "kind": "mcq",
+      "region_bbox": {
+        "x": 74.0,
+        "y": 263.0,
+        "w": 1091.0,
+        "h": 175.0
+      },
+      "reference_transcript": null,
+      "reference_words": [],
+      "selected_option": "B",
+      "mcq_case": "ok",
+      "human_scores": {
+        "q1_c1": 2.0
+      }
+    },
+    {
+      "question_id": "Q2",
+      "kind": "mcq",
+      "region_bbox": {
+        "x": 74.0,
+        "y": 465.0,
+        "w": 1091.0,
+        "h": 175.0
+      },
+      "reference_transcript": null,
+      "reference_words": [],
+      "selected_option": "B",
+      "mcq_case": "ok",
+      "human_scores": {
+        "q2_c1": 2.0
+      }
+    },
+    {
+      "question_id": "Q3",
+      "kind": "written",
+      "region_bbox": {
+        "x": 74.0,
+        "y": 684.0,
+        "w": 1091.0,
+        "h": 333.0
+      },
+      "reference_transcript": "Water moves out of the cell by osmosis because the solution outside has more solute. The cell shrinks.",
+      "reference_words": [
+        {
+          "word_id": "demo_02_q3_w1",
+          "region_id": "r_q3",
+          "text": "Water",
+          "bbox": {
+            "x": 94.0,
+            "y": 750.0,
+            "w": 63.0,
+            "h": 20.0
+          },
+          "confidence": 0.97,
+          "alternatives": [
+            {
+              "text": "Water",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w2",
+          "region_id": "r_q3",
+          "text": "moves",
+          "bbox": {
+            "x": 158.0,
+            "y": 754.0,
+            "w": 68.0,
+            "h": 16.0
+          },
+          "confidence": 0.94,
+          "alternatives": [
+            {
+              "text": "moves",
+              "confidence": 0.94
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w3",
+          "region_id": "r_q3",
+          "text": "out",
+          "bbox": {
+            "x": 228.0,
+            "y": 750.0,
+            "w": 34.0,
+            "h": 20.0
+          },
+          "confidence": 0.91,
+          "alternatives": [
+            {
+              "text": "out",
+              "confidence": 0.91
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w4",
+          "region_id": "r_q3",
+          "text": "of",
+          "bbox": {
+            "x": 264.0,
+            "y": 750.0,
+            "w": 23.0,
+            "h": 20.0
+          },
+          "confidence": 0.98,
+          "alternatives": [
+            {
+              "text": "of",
+              "confidence": 0.98
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w5",
+          "region_id": "r_q3",
+          "text": "the",
+          "bbox": {
+            "x": 288.0,
+            "y": 750.0,
+            "w": 34.0,
+            "h": 20.0
+          },
+          "confidence": 0.95,
+          "alternatives": [
+            {
+              "text": "the",
+              "confidence": 0.95
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w6",
+          "region_id": "r_q3",
+          "text": "cell",
+          "bbox": {
+            "x": 324.0,
+            "y": 750.0,
+            "w": 37.0,
+            "h": 20.0
+          },
+          "confidence": 0.92,
+          "alternatives": [
+            {
+              "text": "cell",
+              "confidence": 0.92
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w7",
+          "region_id": "r_q3",
+          "text": "by",
+          "bbox": {
+            "x": 363.0,
+            "y": 750.0,
+            "w": 27.0,
+            "h": 24.0
+          },
+          "confidence": 0.99,
+          "alternatives": [
+            {
+              "text": "by",
+              "confidence": 0.99
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w8",
+          "region_id": "r_q3",
+          "text": "osmosis",
+          "bbox": {
+            "x": 392.0,
+            "y": 750.0,
+            "w": 84.0,
+            "h": 20.0
+          },
+          "confidence": 0.42,
+          "alternatives": [
+            {
+              "text": "osmosis",
+              "confidence": 0.45
+            },
+            {
+              "text": "diffusion",
+              "confidence": 0.4
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w9",
+          "region_id": "r_q3",
+          "text": "because",
+          "bbox": {
+            "x": 478.0,
+            "y": 750.0,
+            "w": 86.0,
+            "h": 20.0
+          },
+          "confidence": 0.93,
+          "alternatives": [
+            {
+              "text": "because",
+              "confidence": 0.93
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w10",
+          "region_id": "r_q3",
+          "text": "the",
+          "bbox": {
+            "x": 566.0,
+            "y": 750.0,
+            "w": 34.0,
+            "h": 20.0
+          },
+          "confidence": 0.9,
+          "alternatives": [
+            {
+              "text": "the",
+              "confidence": 0.9
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w11",
+          "region_id": "r_q3",
+          "text": "solution",
+          "bbox": {
+            "x": 602.0,
+            "y": 750.0,
+            "w": 79.0,
+            "h": 20.0
+          },
+          "confidence": 0.97,
+          "alternatives": [
+            {
+              "text": "solution",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w12",
+          "region_id": "r_q3",
+          "text": "outside",
+          "bbox": {
+            "x": 683.0,
+            "y": 750.0,
+            "w": 74.0,
+            "h": 20.0
+          },
+          "confidence": 0.94,
+          "alternatives": [
+            {
+              "text": "outside",
+              "confidence": 0.94
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w13",
+          "region_id": "r_q3",
+          "text": "has",
+          "bbox": {
+            "x": 759.0,
+            "y": 750.0,
+            "w": 39.0,
+            "h": 20.0
+          },
+          "confidence": 0.91,
+          "alternatives": [
+            {
+              "text": "has",
+              "confidence": 0.91
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w14",
+          "region_id": "r_q3",
+          "text": "more",
+          "bbox": {
+            "x": 800.0,
+            "y": 754.0,
+            "w": 53.0,
+            "h": 16.0
+          },
+          "confidence": 0.98,
+          "alternatives": [
+            {
+              "text": "more",
+              "confidence": 0.98
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w15",
+          "region_id": "r_q3",
+          "text": "solute.",
+          "bbox": {
+            "x": 855.0,
+            "y": 750.0,
+            "w": 68.0,
+            "h": 20.0
+          },
+          "confidence": 0.95,
+          "alternatives": [
+            {
+              "text": "solute.",
+              "confidence": 0.95
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w16",
+          "region_id": "r_q3",
+          "text": "The",
+          "bbox": {
+            "x": 925.0,
+            "y": 750.0,
+            "w": 41.0,
+            "h": 20.0
+          },
+          "confidence": 0.92,
+          "alternatives": [
+            {
+              "text": "The",
+              "confidence": 0.92
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w17",
+          "region_id": "r_q3",
+          "text": "cell",
+          "bbox": {
+            "x": 968.0,
+            "y": 750.0,
+            "w": 37.0,
+            "h": 20.0
+          },
+          "confidence": 0.99,
+          "alternatives": [
+            {
+              "text": "cell",
+              "confidence": 0.99
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q3_w18",
+          "region_id": "r_q3",
+          "text": "shrinks.",
+          "bbox": {
+            "x": 1007.0,
+            "y": 750.0,
+            "w": 79.0,
+            "h": 20.0
+          },
+          "confidence": 0.96,
+          "alternatives": [
+            {
+              "text": "shrinks.",
+              "confidence": 0.96
+            }
+          ]
+        }
+      ],
+      "selected_option": null,
+      "mcq_case": "ok",
+      "human_scores": {
+        "q3_c1": 2.0,
+        "q3_c2": 2.0,
+        "q3_c3": 1.0
+      }
+    },
+    {
+      "question_id": "Q4",
+      "kind": "written",
+      "region_bbox": {
+        "x": 74.0,
+        "y": 1052.0,
+        "w": 1091.0,
+        "h": 281.0
+      },
+      "reference_transcript": "It supports the plant cell and stops it from bursting.",
+      "reference_words": [
+        {
+          "word_id": "demo_02_q4_w1",
+          "region_id": "r_q4",
+          "text": "It",
+          "bbox": {
+            "x": 94.0,
+            "y": 1118.0,
+            "w": 16.0,
+            "h": 20.0
+          },
+          "confidence": 0.97,
+          "alternatives": [
+            {
+              "text": "It",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w2",
+          "region_id": "r_q4",
+          "text": "supports",
+          "bbox": {
+            "x": 112.0,
+            "y": 1118.0,
+            "w": 87.0,
+            "h": 24.0
+          },
+          "confidence": 0.94,
+          "alternatives": [
+            {
+              "text": "supports",
+              "confidence": 0.94
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w3",
+          "region_id": "r_q4",
+          "text": "the",
+          "bbox": {
+            "x": 201.0,
+            "y": 1118.0,
+            "w": 34.0,
+            "h": 20.0
+          },
+          "confidence": 0.91,
+          "alternatives": [
+            {
+              "text": "the",
+              "confidence": 0.91
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w4",
+          "region_id": "r_q4",
+          "text": "plant",
+          "bbox": {
+            "x": 237.0,
+            "y": 1118.0,
+            "w": 51.0,
+            "h": 24.0
+          },
+          "confidence": 0.98,
+          "alternatives": [
+            {
+              "text": "plant",
+              "confidence": 0.98
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w5",
+          "region_id": "r_q4",
+          "text": "cell",
+          "bbox": {
+            "x": 290.0,
+            "y": 1118.0,
+            "w": 37.0,
+            "h": 20.0
+          },
+          "confidence": 0.95,
+          "alternatives": [
+            {
+              "text": "cell",
+              "confidence": 0.95
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w6",
+          "region_id": "r_q4",
+          "text": "and",
+          "bbox": {
+            "x": 329.0,
+            "y": 1118.0,
+            "w": 40.0,
+            "h": 20.0
+          },
+          "confidence": 0.92,
+          "alternatives": [
+            {
+              "text": "and",
+              "confidence": 0.92
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w7",
+          "region_id": "r_q4",
+          "text": "stops",
+          "bbox": {
+            "x": 371.0,
+            "y": 1118.0,
+            "w": 56.0,
+            "h": 24.0
+          },
+          "confidence": 0.99,
+          "alternatives": [
+            {
+              "text": "stops",
+              "confidence": 0.99
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w8",
+          "region_id": "r_q4",
+          "text": "it",
+          "bbox": {
+            "x": 429.0,
+            "y": 1118.0,
+            "w": 15.0,
+            "h": 20.0
+          },
+          "confidence": 0.96,
+          "alternatives": [
+            {
+              "text": "it",
+              "confidence": 0.96
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w9",
+          "region_id": "r_q4",
+          "text": "from",
+          "bbox": {
+            "x": 446.0,
+            "y": 1118.0,
+            "w": 47.0,
+            "h": 20.0
+          },
+          "confidence": 0.93,
+          "alternatives": [
+            {
+              "text": "from",
+              "confidence": 0.93
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q4_w10",
+          "region_id": "r_q4",
+          "text": "bursting.",
+          "bbox": {
+            "x": 495.0,
+            "y": 1118.0,
+            "w": 87.0,
+            "h": 24.0
+          },
+          "confidence": 0.9,
+          "alternatives": [
+            {
+              "text": "bursting.",
+              "confidence": 0.9
+            }
+          ]
+        }
+      ],
+      "selected_option": null,
+      "mcq_case": "ok",
+      "human_scores": {
+        "q4_c1": 1.0,
+        "q4_c2": 2.0
+      }
+    },
+    {
+      "question_id": "Q5",
+      "kind": "written",
+      "region_bbox": {
+        "x": 74.0,
+        "y": 1368.0,
+        "w": 1091.0,
+        "h": 298.0
+      },
+      "reference_transcript": "Ribosomes read the mRNA and join amino acids into a protein.",
+      "reference_words": [
+        {
+          "word_id": "demo_02_q5_w1",
+          "region_id": "r_q5",
+          "text": "Ribosomes",
+          "bbox": {
+            "x": 94.0,
+            "y": 1434.0,
+            "w": 113.0,
+            "h": 20.0
+          },
+          "confidence": 0.97,
+          "alternatives": [
+            {
+              "text": "Ribosomes",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w2",
+          "region_id": "r_q5",
+          "text": "read",
+          "bbox": {
+            "x": 209.0,
+            "y": 1434.0,
+            "w": 47.0,
+            "h": 20.0
+          },
+          "confidence": 0.94,
+          "alternatives": [
+            {
+              "text": "read",
+              "confidence": 0.94
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w3",
+          "region_id": "r_q5",
+          "text": "the",
+          "bbox": {
+            "x": 258.0,
+            "y": 1434.0,
+            "w": 34.0,
+            "h": 20.0
+          },
+          "confidence": 0.91,
+          "alternatives": [
+            {
+              "text": "the",
+              "confidence": 0.91
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w4",
+          "region_id": "r_q5",
+          "text": "mRNA",
+          "bbox": {
+            "x": 294.0,
+            "y": 1434.0,
+            "w": 69.0,
+            "h": 20.0
+          },
+          "confidence": 0.98,
+          "alternatives": [
+            {
+              "text": "mRNA",
+              "confidence": 0.98
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w5",
+          "region_id": "r_q5",
+          "text": "and",
+          "bbox": {
+            "x": 365.0,
+            "y": 1434.0,
+            "w": 40.0,
+            "h": 20.0
+          },
+          "confidence": 0.95,
+          "alternatives": [
+            {
+              "text": "and",
+              "confidence": 0.95
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w6",
+          "region_id": "r_q5",
+          "text": "join",
+          "bbox": {
+            "x": 405.0,
+            "y": 1434.0,
+            "w": 40.0,
+            "h": 24.0
+          },
+          "confidence": 0.92,
+          "alternatives": [
+            {
+              "text": "join",
+              "confidence": 0.92
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w7",
+          "region_id": "r_q5",
+          "text": "amino",
+          "bbox": {
+            "x": 447.0,
+            "y": 1434.0,
+            "w": 63.0,
+            "h": 20.0
+          },
+          "confidence": 0.99,
+          "alternatives": [
+            {
+              "text": "amino",
+              "confidence": 0.99
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w8",
+          "region_id": "r_q5",
+          "text": "acids",
+          "bbox": {
+            "x": 512.0,
+            "y": 1434.0,
+            "w": 55.0,
+            "h": 20.0
+          },
+          "confidence": 0.96,
+          "alternatives": [
+            {
+              "text": "acids",
+              "confidence": 0.96
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w9",
+          "region_id": "r_q5",
+          "text": "into",
+          "bbox": {
+            "x": 569.0,
+            "y": 1434.0,
+            "w": 39.0,
+            "h": 20.0
+          },
+          "confidence": 0.93,
+          "alternatives": [
+            {
+              "text": "into",
+              "confidence": 0.93
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w10",
+          "region_id": "r_q5",
+          "text": "a",
+          "bbox": {
+            "x": 610.0,
+            "y": 1438.0,
+            "w": 16.0,
+            "h": 16.0
+          },
+          "confidence": 0.9,
+          "alternatives": [
+            {
+              "text": "a",
+              "confidence": 0.9
+            }
+          ]
+        },
+        {
+          "word_id": "demo_02_q5_w11",
+          "region_id": "r_q5",
+          "text": "protein.",
+          "bbox": {
+            "x": 628.0,
+            "y": 1434.0,
+            "w": 76.0,
+            "h": 24.0
+          },
+          "confidence": 0.97,
+          "alternatives": [
+            {
+              "text": "protein.",
+              "confidence": 0.97
+            }
+          ]
+        }
+      ],
+      "selected_option": null,
+      "mcq_case": "ok",
+      "human_scores": {
+        "q5_c1": 2.0,
+        "q5_c2": 2.0
+      }
+    }
+  ]
+}

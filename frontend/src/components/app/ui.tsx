@@ -1,6 +1,7 @@
 import { AlertTriangle, CheckCircle2, XCircle, Loader2, Inbox } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { describeError } from "@/api/client";
 
 export function PageHeader({
   title,
@@ -92,11 +93,16 @@ export function EmptyState({
     </Panel>
   );
 }
-export function ErrorState({ onRetry }: { onRetry?: () => void }) {
+export function ErrorState({ onRetry, error }: { onRetry?: () => void; error?: unknown }) {
   return (
     <Panel className="py-10 text-center">
       <XCircle className="mx-auto mb-2 h-8 w-8 text-destructive" />
-      <p className="font-medium">Couldn't load this data.</p>
+      <p className="font-medium" role="alert">
+        Couldn't load this data.
+      </p>
+      {error !== undefined && error !== null && (
+        <p className="mt-1 text-sm text-muted-foreground">{describeError(error)}</p>
+      )}
       {onRetry && (
         <button onClick={onRetry} className="mt-3 min-h-11 rounded-lg border px-4 hover:bg-muted">
           Try again

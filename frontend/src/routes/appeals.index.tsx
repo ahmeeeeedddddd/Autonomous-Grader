@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight } from "lucide-react";
 import { api } from "@/api";
+import { appealBadge } from "@/components/app/appeal-status";
 import { useApp } from "@/components/app/app-context";
-import { PageHeader, StatusBadge, ListSkeleton, EmptyState } from "@/components/app/ui";
+import { PageHeader, StatusBadge, ListSkeleton, EmptyState, ErrorState } from "@/components/app/ui";
 
 export const Route = createFileRoute("/appeals/")({
   head: () => ({
@@ -20,34 +21,44 @@ export const Route = createFileRoute("/appeals/")({
 });
 
 function Appeals() {
-  const q = useQuery({ queryKey: ["appeals"], queryFn: api.listAppeals });
+  const q = useQuery({ queryKey: ["appeals"], queryFn: () => api.listAppeals() });
+  // AppealItem carries only studentId: look up the code / name from the roster.
+  const students = useQuery({ queryKey: ["students", "all"], queryFn: () => api.listStudents() });
   const { anonymous } = useApp();
+  const label = (studentId: string) => {
+    const s = students.data?.find((x) => x.id === studentId);
+    if (!s) return students.isLoading ? "…" : "Student";
+    return anonymous ? s.code : s.name;
+  };
   return (
     <>
       <PageHeader title="Appeals" subtitle="Contested marks from students." />
       {q.isLoading ? (
         <ListSkeleton />
+      ) : q.isError ? (
+        <ErrorState error={q.error} onRetry={() => q.refetch()} />
       ) : !q.data?.length ? (
         <EmptyState title="No appeals" text="Students haven't contested any marks." />
       ) : (
         <div className="grid gap-3">
           {q.data.map((ap) => {
-            const s = api.studentById(ap.studentId);
+            const [tone, text] = appealBadge(ap);
             return (
               <Link
                 key={ap.id}
                 to="/appeals/$appealId"
                 params={{ appealId: ap.id }}
-                className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-card hover:border-primary"
+                className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-card hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">
-                    {ap.question} · {anonymous ? s?.code : s?.name}
+                    {ap.question} · {label(ap.studentId)} · {ap.original}/{ap.possible}
+                    {ap.reevaluated != null && ` → ${ap.reevaluated}/${ap.possible}`}
                   </p>
                   <p className="font-medium">"{ap.reason}"</p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <StatusBadge tone="warning">Open</StatusBadge>
+                <div className="flex shrink-0 items-center gap-2">
+                  <StatusBadge tone={tone}>{text}</StatusBadge>
                   <ChevronRight className="h-5 w-5 text-muted-foreground" />
                 </div>
               </Link>
